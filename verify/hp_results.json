@@ -185,6 +185,6 @@
     }
   ],
   "max_spec_err": "1.55575e-60",
-  "stability_tightness_err": "9.72346e-63",
+  "stability_tightness_err": "1.37101e-60",
   "status": "HP_ALL_PASS"
 }

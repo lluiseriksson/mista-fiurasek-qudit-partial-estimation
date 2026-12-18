@@ -1,24 +1,37 @@
-# Proof of the Mista-Fiurasek Conjecture on Optimal Partial Estimation of N Pure Qudits
+# Exact Spectral Theory, Spectral Gap Crossover, Quantitative Stability, and Complete Achievable Region for N-Copy Qudit Partial Estimation
 
-**Author:** Lluis Eriksson  
-**License:** MIT
+Author: **Lluis Eriksson**  
+License: **MIT**  
+Release tag: **`v1.1.0`**
 
-This repository contains the manuscript, exact rational verification suite, 60-digit `mpmath` benchmark suite, adversarial `pytest` test suite, figure-generation pipeline, and pure-`Init` Lean 4.36.0 formalization resolving the 2006 conjecture of L. Mista, Jr. and J. Fiurasek (*Phys. Rev. A* **74**, 022316, 2006) on the optimal information-disturbance fidelity trade-off for partial measurements on $N \ge 1$ identical copies of an unknown Haar-random pure $d$-level quantum state ($d \ge 2$).
+## Overview
 
-## Main Results
+This repository accompanies the paper *"Exact Spectral Theory, Spectral Gap Crossover, Quantitative Stability, and Complete Achievable Region for $N$-Copy Qudit Partial Estimation"*, studying minimal-disturbance partial measurements on $N \ge 1$ identical copies of an unknown Haar-random pure $d$-level quantum state ($d \ge 2$) as formulated by Mista and Fiurasek (Phys. Rev. A 74, 022316, 2006).
 
-1. **Direct Covariant Reduction (Proposition 1):** Exact equivalence between all discrete or measurable continuous quantum instruments (with pure or mixed state guesses) and trace-normalized PSD operators $\chi \ge 0$, $\mathrm{Tr}[\chi] = D(N,d)$ on $\mathcal{H}_{+,N}^{(d)} \otimes \mathcal{H}^{(d)}$, plus finite-outcome realization via complex projective $(N+1)$-designs.
-2. **Exact Occupation-Difference Spectral Decomposition (Theorem 1):** Conservation of $\mathbf{c} = \mathbf{n} - \mathbf{e}_k \in \mathbb{Z}^d$ ($\sum c_i = N-1$) orthogonally block-diagonalizes $T_p = (N+1)D(N+1,d)R_p^{(d)}$ into 1D boundary blocks and $d$-dimensional identity-plus-rank-two interior blocks, yielding every eigenvalue and exact multiplicity for all $N \ge 1$, $d \ge 2$, and $p \in [0,1]$.
-3. **Strict Spectral Gap, Crossover Law, and Quantitative Stability (Theorem 2):** Strict simplicity of the top eigenvalue for all $p \in (0,1)$, exact second-eigenvalue crossover at $p_*(N,d) = 2/(2N+d)$ ($N \ge 2$), and sharp stability bound $1 - \langle \hat{\chi}^*(p) | \hat{\chi} | \hat{\chi}^*(p) \rangle \le (N+d)\varepsilon / \Delta(N,d,p)$.
-4. **Proof of the Mista-Fiurasek Conjecture and Full 2D Achievable Region (Theorem 3):** Complete closed-form characterization of $\mathcal{R}(N,d) \subset [0,1]^2$ (optimal Pareto frontier, disturbance-free plateau $F_{\max}=1$, anti-estimation arc, and floor $F_{\min} = 1/(N+d)$).
-5. **Exact Large-$N$ and Large-$d$ Asymptotic Scaling Laws (Corollary 1):** Uniform large-$N$ collapse $1 - F_{\max}(x) = \frac{d-1}{N}(1 - \sqrt{1-x})^2 + O(N^{-2})$ and large-$d$ convergence $1 - F_{\max}(x) = x - 2\sqrt{Nx(1-x)/d} + O(d^{-1})$.
+While the upper Mista-Fiurasek Pareto trade-off frontier was recently established in a public Lean 4 formalization (`the-omega-institute/trureturing`, PR #18777, merged October 18, 2026), this work provides an independent analytic occupation-difference spectral decomposition delivering:
 
-## Verification Layers
+1. **Complete exact spectrum and multiplicities** of $R_p^{(d)}$ across all $dD(N,d)$ dimensions for all $N \ge 1$, $d \ge 2$, and $p \in [0, 1]$ (including explicit endpoint spectra at $p \in \{0, 1\}$ and a rational-similarity integer representation);
+2. **Exact second-largest eigenvalue, strict spectral gap $\Delta(N,d,p) > 0$, exact branch crossover** at $p_*(N,d) = 2/(2N+d)$ ($N \ge 2$), **sharp quantitative stability** certifying robust uniqueness of the normalized covariant generator, and endpoint uniqueness via eigenspace compression;
+3. **Complete two-dimensional achievable fidelity region $\mathcal{R}(N,d)$** (anti-estimation arc, disturbance-free plateau $F_{\max}=1$, Pareto frontier, and floor $F_{\min} = 1/(N+d)$), with explicit Borel covariant reduction for mixed estimates and finite-outcome realization via complex projective designs;
+4. **Exact squared disturbance formula** and uniform large-$N$ and large-$d$ asymptotic scaling laws.
+
+## Four-Layer Verification Architecture
 
 | Layer | Command | Scope |
 |---|---|---|
-| Layer 1 (Zero-Float Exact Q) | `python3 verify/verify_zero_float.py` | AST `(0,0,0)`; 14 full-space characteristic polynomials in `Q[lambda]` up to dim 45; 4,950 exact rational gap/crossover checks; Table 1 parity |
-| Layer 2 (60-digit `mpmath`) | `python3 verify/hp_check.py` | 8 full Hermitian diagonalizations (max error `1.56e-60`); Table 2 benchmarks; asymptotics; stability tightness (`9.72e-63`) |
-| Layer 3 (Adversarial `pytest`) | `pytest -v -W error` | 14 tests including exact 2-design/3-design integrations and 4 adversarial negative controls |
-| Layer 4 (Lean 4.36.0 `Init`) | `cd lean && lake build MistaFiurasek && lake env lean -DwarningAsError=true AuditAxioms.lean` | 19 universal theorems over `Nat`/`Int`; `-DwarningAsError=true`; axioms subset of `{propext, Quot.sound}`; zero `sorry`/`Classical.choice`/`native_decide` |
-| TeX Parity & Dash Audit | `python3 scripts/check_tex_parity.py` | Parses all 187 cells of Tables 1 and 2 in `paper/main.tex` against verified JSON outputs and confirms zero forbidden dashes |
+| Layer 1 (Zero-Float Exact $\mathbb{Q}$) | `python3 verify/verify_zero_float.py` | AST audit `(0,0,0)`; 24 exact $\mathbb{Q}[\lambda]$ full-space characteristic polynomials up to dim 45 (14 interior + 10 endpoint weights); 4,950 exact rational gap/crossover checks; all 110 cells of Table 1 |
+| Layer 2 (60-Digit High-Precision) | `python3 verify/hp_check.py` | 60-digit `mpmath`; 8 full Hermitian diagonalizations (max error $1.56 \times 10^{-60}$); all 77 cells of Table 2; matrix-level mixed/coherent stability saturation check (error $1.37 \times 10^{-60}$); endpoint check at $(1,2,1)$ |
+| Layer 3 (Adversarial & Design Tests) | `pytest -v -W error` | 15 tests: exact block spectrum, floating-point 2-/3-design integrations, explicit finite-design covariant instrument realization ($K$-invariance, trace preservation, state-independent $(G,F)$), and 4 adversarial negative controls |
+| Layer 4 (Pure-Init Lean 4.36.0) | `cd lean && lake build MistaFiurasek && lake env lean -DwarningAsError=true AuditAxioms.lean` | 19 supporting universal arithmetic and combinatorial lemmas over $\mathbb{N}$ and $\mathbb{Z}$; zero `sorry`, zero `Classical.choice`, all axioms $\subseteq \{\mathrm{propext}, \mathrm{Quot.sound}\}$ |
+
+## Reproducibility
+
+```bash
+python3 verify/verify_zero_float.py
+python3 verify/hp_check.py
+pytest -v -W error
+python3 scripts/make_figures.py
+python3 scripts/check_tex_parity.py
+cd lean && lake build MistaFiurasek
+lake env lean -DwarningAsError=true AuditAxioms.lean
+```

@@ -25,6 +25,7 @@
 \newcommand{\id}{\mathbb{I}}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Ugrp}{\mathrm{U}}
 \newcommand{\cH}{\mathcal{H}}
 \newcommand{\cE}{\mathcal{E}}
 \newcommand{\cR}{\mathcal{R}}
@@ -37,12 +38,12 @@
 \newcommand{\SymP}[2]{\Pi_{+,#1}^{(#2)}}
 
 \hypersetup{
-  pdftitle={Proof of the Mista-Fiurasek Conjecture on Optimal Partial Estimation of N Pure Qudits via Exact Occupation-Difference Spectral Decomposition},
+  pdftitle={Exact Spectral Theory, Gap Crossover, Quantitative Stability, and Complete Achievable Region for N-Copy Qudit Partial Estimation},
   pdfauthor={Lluis Eriksson},
   pdfsubject={Quantum Information Theory, Information-Disturbance Trade-Off}
 }
 
-\title{\textbf{Proof of the Mi\v{s}ta-Fiur\'{a}\v{s}ek Conjecture on Optimal Partial Estimation of $N$ Pure Qudits via Exact Occupation-Difference Spectral Decomposition}}
+\title{\textbf{Exact Spectral Theory, Spectral Gap Crossover, Quantitative Stability, and Complete Achievable Region for $N$-Copy Qudit Partial Estimation}}
 \author{Lluis Eriksson}
 \date{December 18, 2026}
 
@@ -50,53 +51,61 @@
 \maketitle
 
 \begin{abstract}
-We prove unconditionally the 2006 conjecture of Mi\v{s}ta and Fiur\'{a}\v{s}ek (Phys.\ Rev.\ A \textbf{74}, 022316) on the optimal information-disturbance fidelity trade-off for partial measurements on $N \ge 1$ identical copies of an unknown Haar-random pure $d$-level quantum state ($d \ge 2$). Starting from an arbitrary finite-outcome or measurable quantum instrument with arbitrary pure or mixed state estimates, we give a direct covariant reduction to a trace-normalized positive semidefinite generator $\chi \ge 0$ on $\SymH{N}{d} \otimes \cH^{(d)}$ and show that the weighted fidelity operator $R_p^{(d)} = p R_F^{(d)} + (1-p) R_G^{(d)}$ ($p \in [0,1]$) conserves the occupation-difference vector $\mathbf{c} = \mathbf{n} - \mathbf{e}_k \in \mathbb{Z}^d$ ($\sum_{i=0}^{d-1} c_i = N-1$). This conservation law orthogonally block-diagonalizes $R_p^{(d)}$ into one-dimensional boundary blocks and $d$-dimensional interior blocks on each of which $(N+1)D(N+1,d)R_p^{(d)}$ is a scalar multiple of the identity plus a rank-two operator. Consequently, we obtain the complete exact spectrum of $R_p^{(d)}$ with all multiplicities for every $N \ge 1$, $d \ge 2$, and $p \in [0,1]$, prove that the maximum eigenvalue is strictly simple for all $p \in (0,1)$ with an exact closed-form spectral gap $\Delta(N,d,p) > 0$ whose second-eigenvalue branch crosses at $p_*(N,d) = 2/(2N+d)$ for all $N \ge 2$, and establish a sharp quantitative stability bound certifying robust uniqueness of the optimal covariant instrument. Applying the block decomposition simultaneously to $R_G^{(d)}$ and $R_F^{(d)}$ determines the entire two-dimensional achievable fidelity region $\cR(N,d) \subset [0,1]^2$ in closed form (comprising the optimal Mi\v{s}ta-Fiur\'{a}\v{s}ek Pareto frontier on $[N/(N+d-1), (N+1)/(N+d)]$, the disturbance-free plateau $F_{\max}=1$ on $[1/(N+d-1), N/(N+d-1)]$, the anti-estimation arc on $[1/(N+d), 1/(N+d-1)]$, and the floor $F_{\min} = 1/(N+d)$), together with exact large-$N$ and large-$d$ asymptotic scaling laws and finite-outcome realization via complex projective $(N+1)$-designs. All algebraic, combinatorial, spectral-gap, region-separation, and discrete stability theorems are machine-checked in pure-Init Lean~4.36.0 (19 universal theorems, axioms $\subseteq \{\mathrm{propext}, \mathrm{Quot.sound}\}$), complemented by zero-float exact rational characteristic polynomial verification over $\mathbb{Q}[\lambda]$ up to dimension $45$, $60$-digit \texttt{mpmath} diagonalizations (max error $1.56 \times 10^{-60}$), and an adversarial \texttt{pytest} suite.
+We establish the complete exact spectral theory, spectral-gap crossover law, quantitative stability, and full two-dimensional achievable fidelity region for minimal-disturbance partial estimation of $N \ge 1$ identical copies of an unknown Haar-random pure $d$-level quantum state ($d \ge 2$), originally formulated by Mi\v{s}ta and Fiur\'{a}\v{s}ek (Phys.\ Rev.\ A \textbf{74}, 022316, 2006). Starting from an arbitrary finite-outcome or measurable quantum instrument with pure or mixed state estimates, we give an explicit Borel covariant reduction to a trace-normalized positive semidefinite generator $\chi \ge 0$ on $\SymH{N}{d} \otimes \cH^{(d)}$ and prove finite-outcome attainability via complex projective designs. We show that the weighted fidelity operator $R_p^{(d)} = p R_F^{(d)} + (1-p) R_G^{(d)}$ ($p \in [0,1]$) conserves the occupation-difference vector $\mathbf{c} = \mathbf{n} - \mathbf{e}_k \in \mathbb{Z}^d$ ($\sum_{i=0}^{d-1} c_i = N-1$), orthogonally decomposing $R_p^{(d)}$ into one-dimensional boundary blocks and $d$-dimensional interior blocks on each of which $(N+1)D(N+1,d)R_p^{(d)}$ is a scalar multiple of the identity plus an operator of rank at most two (rank two for $p \in (0,1)$ and rank one for $p \in \{0,1\}$). While the upper Mi\v{s}ta-Fiur\'{a}\v{s}ek Pareto frontier was recently established in a public Lean~4 formalization (the-omega-institute/trureturing, PR~\#18777, October~2026), our independent analytic spectral decomposition delivers the complete exact spectrum of $R_p^{(d)}$ with all multiplicities across all $dD(N,d)$ dimensions (including both endpoints $p \in \{0,1\}$) and a rational-similarity integer form; proves that the top eigenvalue is strictly simple for all $p \in (0,1)$ with an exact closed-form spectral gap $\Delta(N,d,p) > 0$ whose second-eigenvalue branch crosses at $p_*(N,d) = 2/(2N+d)$ for all $N \ge 2$; establishes a sharp quantitative stability bound certifying robust uniqueness of the normalized covariant generator (and endpoint uniqueness via eigenspace compression); determines the entire two-dimensional achievable fidelity region $\cR(N,d) \subset [0,1]^2$ in closed form (comprising the anti-estimation arc, the disturbance-free plateau $F_{\max} = 1$, the optimal Pareto frontier, and the floor $F_{\min} = 1/(N+d)$); and derives exact finite-$(N,d)$ disturbance formulas together with uniform large-$N$ and large-$d$ scaling laws. All spectral, gap, stability, and design-realization results are cross-checked by zero-float exact rational characteristic polynomial verification over $\mathbb{Q}[\lambda]$ ($24$ cases up to dimension $45$), $60$-digit \texttt{mpmath} diagonalizations and matrix-level stability checks (max error $1.56 \times 10^{-60}$), a $15$-test \texttt{pytest} suite including explicit finite-design instruments and adversarial negative controls, and $19$ supporting universal arithmetic and combinatorial lemmas over $\mathbb{N}$ and $\mathbb{Z}$ verified in pure-Init Lean~4.36.0 (axioms $\subseteq \{\mathrm{propext}, \mathrm{Quot.sound}\}$).
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-Extracting classical information from an unknown pure quantum state necessarily disturbs the state. In the quantitative formulation introduced by Banaszek~\cite{Banaszek01} for a single copy ($N=1$) of a Haar-random pure $d$-dimensional qudit $\ket{\psi(g)} = U_d(g)\ket{0}$ ($g \in \SU(d)$), a quantum measurement instrument produces both a classical estimate $\sigma_x$ and a post-measurement single-qudit output state, quantified respectively by the mean estimation fidelity $G$ and the mean output fidelity $F$. Banaszek~\cite{Banaszek01} derived the exact optimal trade-off for $N=1$ and arbitrary $d \ge 2$, and Banaszek and Devetak~\cite{BanaszekDevetak01} analyzed finite ensembles of $N$ identical qubits ($d=2$) in a related cloning framework.
+Extracting classical information beyond the $(N-1)$-copy estimation limit from $N$ identical copies of an unknown pure quantum state necessarily disturbs any single post-measurement output copy. In the quantitative formulation introduced by Banaszek~\cite{Banaszek01} for a single copy ($N=1$) of a Haar-random pure $d$-dimensional qudit $\ket{\psi(g)} = U_d(g)\ket{0}$ ($g \in \SU(d)$), a quantum measurement instrument produces both a classical estimate $\sigma_x$ and a post-measurement single-qudit output state, quantified respectively by the mean estimation fidelity $G$ and the mean output fidelity $F$. Banaszek~\cite{Banaszek01} derived the exact optimal trade-off for $N=1$ and arbitrary $d \ge 2$, and Banaszek and Devetak~\cite{BanaszekDevetak01} analyzed finite ensembles of $N$ identical qubits ($d=2$) in a related cloning framework.
 
-In 2006, Mi\v{s}ta and Fiur\'{a}\v{s}ek~\cite{MistaFiurasek06} studied minimal-disturbance partial measurements taking $N$ identical copies $\ket{\psi(g)}^{\otimes N} \in \SymH{N}{d}$ of an unknown pure qudit to a single output qudit in $\cH^{(d)}$ together with a classical state estimate. Building on the Choi-Jamio\l{}kowski covariant optimization framework~\cite{Jamiolkowski72,Choi75,Fiurasek04,MistaFiurasekFilip05}, they reduced the search for optimal trade-off pairs $(G,F)$ to the maximum eigenvalue of a Hermitian operator $R_p^{(d)} = p R_F^{(d)} + (1-p) R_G^{(d)}$ ($p \in [0,1]$) on the $d \binom{N+d-1}{d-1}$-dimensional space $\SymH{N}{d} \otimes \cH^{(d)}$. For qubits ($d=2$) and arbitrary $N \ge 1$, they diagonalized $R_p^{(2)}$ explicitly into two $1 \times 1$ blocks and $N$ $2 \times 2$ blocks and established the exact optimal trade-off
+In 2006, Mi\v{s}ta and Fiur\'{a}\v{s}ek~\cite{MistaFiurasek06} studied minimal-disturbance partial measurements taking $N$ identical copies $\ket{\psi(g)}^{\otimes N} \in \SymH{N}{d}$ of an unknown pure qudit to a single output qudit in $\cH^{(d)}$ together with a classical state estimate. Building on the Choi-Jamio\l{}kowski covariant optimization framework~\cite{Jamiolkowski72,Choi75,Fiurasek04,MistaFiurasekFilip05}, they reduced the search for upper-frontier trade-off pairs $(G,F)$ to the maximum eigenvalue of a Hermitian operator $R_p^{(d)} = p R_F^{(d)} + (1-p) R_G^{(d)}$ ($p \in [0,1]$) on the $d \binom{N+d-1}{d-1}$-dimensional space $\SymH{N}{d} \otimes \cH^{(d)}$. For qubits ($d=2$) and arbitrary $N \ge 1$, they diagonalized $R_p^{(2)}$ explicitly into two $1 \times 1$ blocks and $N$ $2 \times 2$ blocks and established the exact optimal trade-off
 \begin{equation}
 \label{eq:mf-qubit}
 \sqrt{F - \frac{1}{N+2}} \le \sqrt{\frac{N+1}{N+2} - G} + \sqrt{N\left(G - \frac{N}{N+2}\right)}, \qquad G \in \left[\frac{N}{N+1},\, \frac{N+1}{N+2}\right].
 \end{equation}
-For general $d$-level systems ($d \ge 3$), however, the matrix $R_p^{(d)}$ has dimension $d \binom{N+d-1}{d-1}$, which grows polynomially of degree $d$ in $N$. Mi\v{s}ta and Fiur\'{a}\v{s}ek constructed a coherent superposition ansatz of the two extreme optimal maps (optimal $N$-copy estimation~\cite{MassarPopescu95,BrussMacchiavello99} and $(N-1)$-copy estimation with one untouched copy) achieving
+For general $d$-level systems ($d \ge 3$), however, the matrix $R_p^{(d)}$ has dimension $d \binom{N+d-1}{d-1}$, which grows polynomially of degree $d - 1$ in $N$ (for fixed $d$). Mi\v{s}ta and Fiur\'{a}\v{s}ek constructed a coherent superposition ansatz of the two extreme optimal maps (optimal $N$-copy estimation~\cite{MassarPopescu95,BrussMacchiavello99} and $(N-1)$-copy estimation with one untouched copy) achieving
 \begin{equation}
 \label{eq:mf-conj}
 \sqrt{F - \frac{1}{N+d}} = \sqrt{(d-1)\left(\frac{N+1}{N+d} - G\right)} + \sqrt{N\left(G - \frac{N}{N+d}\right)}, \qquad G \in \left[\frac{N}{N+d-1},\, \frac{N+1}{N+d}\right],
 \end{equation}
-and conjectured that~\eqref{eq:mf-conj} is the optimal fidelity trade-off for all $N \ge 1$ and all $d \ge 2$~\cite[Eq.~(2) and Sec.~IV]{MistaFiurasek06}. Related information-disturbance trade-offs were subsequently derived for maximally entangled states~\cite{Sacchi06} and spin coherent states~\cite{Sacchi07}, but the $N$-copy $d$-level qudit conjecture~\eqref{eq:mf-conj} remained open for all $N \ge 2$ and $d \ge 3$.
+and conjectured that~\eqref{eq:mf-conj} is the optimal fidelity trade-off for all $N \ge 1$ and all $d \ge 2$~\cite[Eq.~(2) and Sec.~IV]{MistaFiurasek06}. Related information-disturbance trade-offs were established for maximally entangled states by Sacchi~\cite{Sacchi06} (published shortly before~\cite{MistaFiurasek06} and cited therein) and subsequently for spin coherent states~\cite{Sacchi07}.
 
-In this paper we resolve the Mi\v{s}ta-Fiur\'{a}\v{s}ek conjecture completely and unconditionally for every $N \ge 1$ and every $d \ge 2$. The key structural discovery is that in the occupation-number product basis $\ket{\mathbf{n}; N}\ket{k}$ of $\SymH{N}{d} \otimes \cH^{(d)}$, both $R_F^{(d)}$ and $R_G^{(d)}$ strictly conserve the integer vector
+\paragraph{Relation to prior work on the upper Pareto frontier.}
+Prior to this manuscript, a public Lean~4 formalization in the \texttt{the-omega-institute/trureturing} repository (PR~\#18777, merged October~18, 2026)~\cite{TrureturingPR18777} established the upper Mi\v{s}ta-Fiur\'{a}\v{s}ek Pareto trade-off frontier~\eqref{eq:mf-conj} for all $N \ge 1$ and $d \ge 2$ using an occupation-difference decomposition of the partial-transpose operator. We explicitly credit~\cite{TrureturingPR18777} for priority on the upper Pareto frontier~\eqref{eq:mf-conj}. The purpose of the present paper is to provide a self-contained, transparent analytic treatment of the underlying spectral structure together with five substantial structural results that go well beyond the upper Pareto bound: (i) the complete closed-form spectrum and exact multiplicities of $R_p^{(d)}$ across all $dD(N,d)$ dimensions (including explicit endpoint spectra at $p=0$ and $p=1$ and a rational-similarity integer representation); (ii) the exact second-largest eigenvalue, strict spectral gap $\Delta(N,d,p) > 0$, exact second-eigenvalue branch crossover at $p_*(N,d) = 2/(2N+d)$ for all $N \ge 2$, and a sharp quantitative stability inequality certifying robust uniqueness of the normalized covariant generator; (iii) rigorous endpoint Pareto uniqueness via explicit eigenspace compression; (iv) the complete closed-form two-dimensional achievable fidelity region $\cR(N,d) \subset [0,1]^2$ (including the anti-estimation arc, disturbance-free plateau, and floor) together with an explicit Borel covariant reduction for mixed estimates and finite-outcome realization via complex projective designs; and (v) exact finite-$(N,d)$ squared disturbance formulas and uniform large-$N$ and large-$d$ asymptotic scaling laws.
+
+The structural engine of our analysis is that in the occupation-number product basis $\ket{\mathbf{n}; N}\ket{k}$ of $\SymH{N}{d} \otimes \cH^{(d)}$, both $R_F^{(d)}$ and $R_G^{(d)}$ strictly conserve the integer occupation-difference vector
 \begin{equation}
 \label{eq:weight-c}
 \mathbf{c} := \mathbf{n} - \mathbf{e}_k \in \mathbb{Z}^d, \qquad \sum_{i=0}^{d-1} c_i = N - 1,
 \end{equation}
-which corresponds to the weight of the diagonal torus inside $\SU(d)$ acting via $U_d^*(h)^{\otimes N} \otimes U_d(h)$. Under this decomposition, the full $d\binom{N+d-1}{d-1}$-dimensional space splits orthogonally into $1$-dimensional boundary blocks (when some $c_r = -1$) and $d$-dimensional interior blocks $\cV_{\mathbf{c}}$ (when all $c_i \ge 0$). Remarkably, on every $d$-dimensional interior block $\cV_{\mathbf{c}}$, the rescaled operator $T_p := (N+1)D(N+1,d)R_p^{(d)}$ takes the exact form
+corresponding to the weight of the diagonal torus inside $\SU(d)$ acting via $U_d^*(h)^{\otimes N} \otimes U_d(h)$. Under this decomposition, the full $d\binom{N+d-1}{d-1}$-dimensional space splits orthogonally into $1$-dimensional boundary blocks (when some $c_r = -1$) and $d$-dimensional interior blocks $\cV_{\mathbf{c}}$ (when all $c_i \ge 0$). On every $d$-dimensional interior block $\cV_{\mathbf{c}}$, the rescaled operator $T_p := (N+1)D(N+1,d)R_p^{(d)}$ takes the exact form
 \begin{equation}
 \label{eq:rank2-preview}
-T_p\big|_{\cV_{\mathbf{c}}} = \big(p + (1-p)(c_0+1)\big)\id_d + p \ketbra{v(\mathbf{c})}{v(\mathbf{c})} + (1-p)\ketbra{e_0(\mathbf{c})}{e_0(\mathbf{c})},
+T_p\big|_{\cV_{\mathbf{c}}} = \big(p + (1-p)(c_0+1)\big)\id_{\cV_{\mathbf{c}}} + p \ketbra{v(\mathbf{c})}{v(\mathbf{c})} + (1-p)\ketbra{e_0(\mathbf{c})}{e_0(\mathbf{c})},
 \end{equation}
-where $v_k(\mathbf{c}) = \sqrt{c_k + 1}$ has constant squared norm $\|v(\mathbf{c})\|^2 = N + d - 1$ independent of $\mathbf{c}$. Thus every $d$-dimensional block collapses identically to a $(d-2)$-fold degenerate eigenvalue plus a $2 \times 2$ Hermitian matrix depending solely on $a := c_0 + 1 \in \{1,\dots,N\}$.
+where $v_k(\mathbf{c}) = \sqrt{c_k + 1}$ has constant squared norm $\|v(\mathbf{c})\|^2 = N + d - 1$ independent of $\mathbf{c}$. The perturbation $p\ketbra{v(\mathbf{c})}{v(\mathbf{c})} + (1-p)\ketbra{e_0(\mathbf{c})}{e_0(\mathbf{c})}$ has rank at most two (rank two for $p \in (0,1)$ and rank one for $p \in \{0,1\}$), so every $d$-dimensional block collapses identically to a $(d-2)$-fold degenerate eigenvalue plus a $2 \times 2$ real symmetric matrix depending solely on $a := c_0 + 1 \in \{1,\dots,N\}$.
 
-Our main contributions are fivefold:
+Our main results are summarized as follows:
 \begin{enumerate}
-\item \textbf{Direct covariant reduction (Proposition~\ref{prop:covariant}):} Starting from arbitrary discrete or measurable continuous quantum instruments with arbitrary pure or mixed state guesses, we establish the exact equivalence with the convex set of trace-normalized positive semidefinite operators $\chi \ge 0$, $\Tr[\chi] = D(N,d)$ on $\SymH{N}{d} \otimes \cH^{(d)}$, and note finite-outcome attainability via complex projective $(N+1)$-designs.
-\item \textbf{Complete exact spectrum of $R_p^{(d)}$ (Theorem~\ref{thm:spectrum}):} We derive every eigenvalue and exact multiplicity of $R_p^{(d)}$ for all $N \ge 1$, $d \ge 2$, and $p \in [0,1]$, accounting for all $d D(N,d)$ dimensions via Pascal's identity.
-\item \textbf{Strict spectral gap, crossover law, and robust uniqueness (Theorem~\ref{thm:gap}):} For all $N \ge 1$, $d \ge 2$, and $p \in (0,1)$, the top eigenvalue is strictly simple and uniquely supported on the single block $\mathbf{c}^* = (N-1,0,\dots,0)$. We prove that the second-largest eigenvalue exhibits an exact crossover at $p_*(N,d) = 2/(2N+d)$ (for $N \ge 2$) between the boundary branch $(1-p)N+1$ and the interior branch $\mu_+(N-1)$, yielding a sharp quantitative stability bound $1 - \bra{\hat\chi^*}\hat\chi\ket{\hat\chi^*} \le (N+d)\varepsilon/\Delta(N,d,p)$ that is saturated by the second eigenspace.
-\item \textbf{Proof of the Mi\v{s}ta-Fiur\'{a}\v{s}ek conjecture and complete 2D achievable region $\cR(N,d)$ (Theorem~\ref{thm:region}):} Applying the block decomposition simultaneously to $R_G^{(d)}$ and $R_F^{(d)}$ characterizes the exact joint numerical range $\cR(N,d) \subset [0,1]^2$ for all $N \ge 1$ and $d \ge 2$. In particular, we prove~\eqref{eq:mf-conj} as the unique optimal Pareto frontier on $[N/(N+d-1), (N+1)/(N+d)]$, together with the disturbance-free plateau $F_{\max}=1$ on $[1/(N+d-1), N/(N+d-1)]$, the exact anti-estimation boundary on $[1/(N+d), 1/(N+d-1)]$, and the uniform floor $F_{\min} = 1/(N+d)$.
-\item \textbf{Exact large-$N$ and large-$d$ scaling laws (Corollary~\ref{cor:asymptotics}):} We derive exact finite-$(N,d)$ formulas for the minimum disturbance $1 - F_{\max}(x)$ in terms of the normalized information gain $x \in [0,1]$, proving uniform convergence $1 - F_{\max}(x) = \frac{d-1}{N}(1 - \sqrt{1-x})^2 + O(N^{-2})$ as $N \to \infty$ (fixed $d \ge 2$) and pointwise convergence $1 - F_{\max}(x) = x - 2\sqrt{N x(1-x)/d} + O(d^{-1})$ for fixed $N \ge 1$ and $x \in (0,1]$ as $d \to \infty$, alongside a uniform finite-$d$ two-sided bound on $[0,1]$.
+\item \textbf{Explicit Borel covariant reduction and finite-design realizability (Proposition~\ref{prop:covariant}):} Starting from arbitrary discrete or measurable continuous quantum instruments with pure or mixed state estimates, we establish the exact equivalence with the convex set of trace-normalized positive semidefinite operators $\chi \ge 0$, $\Tr[\chi] = D(N,d)$ on $\SymH{N}{d} \otimes \cH^{(d)}$ via an elementary Borel decomposition and Gram-Schmidt lifting. We further prove via the ray-stabilizer representation $K = \mathrm{S}(\Ugrp(1)\times\Ugrp(d-1))$ that every $(G,F) \in \cR(N,d)$ is achieved by a finite-outcome instrument supported on any weighted complex projective $N$-design (and state-independently for every pure input state $\ket{\psi}$ on any weighted projective $(N+1)$-design).
+\item \textbf{Complete exact spectrum of $R_p^{(d)}$ (Theorem~\ref{thm:spectrum}):} We derive every eigenvalue and exact multiplicity of $R_p^{(d)}$ for all $N \ge 1$, $d \ge 2$, and $p \in [0,1]$, accounting for all $d D(N,d)$ dimensions via Pascal's identity, including explicit closed-form endpoint spectra at $p = 0$ and $p = 1$ and an integer rational-similarity form (Remark~\ref{rem:rational-sim}).
+\item \textbf{Strict spectral gap, exact crossover law, and sharp quantitative stability (Theorem~\ref{thm:gap}):} For all $N \ge 1$, $d \ge 2$, and $p \in (0,1)$, the top eigenvalue is strictly simple and uniquely supported on the single block $\mathbf{c}^* = (N-1,0,\dots,0)$. We prove that the second-largest eigenvalue exhibits an exact crossover at $p_*(N,d) = 2/(2N+d)$ (for $N \ge 2$) between the boundary branch $(1-p)N+1$ and the interior branch $\mu_+(N-1)$, yielding a sharp quantitative stability bound $1 - \bra{v_*(p)}\rho\ket{v_*(p)} \le \min\{1, (N+d)\varepsilon/\Delta(N,d,p)\}$ on the normalized covariant generator $\rho = \chi/D(N,d)$ that is saturated by the second eigenspace at the exact shortfall $\varepsilon = \eta\Delta(N,d,p)/(N+d)$. We also classify all endpoint multiplicities (including the simple top eigenvalue at $N=1, p=1$) and prove endpoint Pareto uniqueness of $\rho$ by explicit eigenspace compression.
+\item \textbf{Complete two-dimensional achievable fidelity region $\cR(N,d)$ (Theorem~\ref{thm:region}):} Applying the block decomposition simultaneously to $R_G^{(d)}$ and $R_F^{(d)}$ characterizes the exact joint numerical range $\cR(N,d) \subset [0,1]^2$ for all $N \ge 1$ and $d \ge 2$, recovering the optimal Mi\v{s}ta-Fiur\'{a}\v{s}ek Pareto frontier~\eqref{eq:mf-conj} on $[N/(N+d-1), (N+1)/(N+d)]$ together with the disturbance-free plateau $F_{\max}=1$ on $[1/(N+d-1), N/(N+d-1)]$, the exact anti-estimation boundary on $[1/(N+d), 1/(N+d-1)]$, and the uniform floor $F_{\min} = 1/(N+d)$.
+\item \textbf{Exact squared disturbance formula and uniform asymptotic scaling laws (Corollary~\ref{cor:asymptotics}):} We derive the exact finite-$(N,d)$ disturbance formula in terms of the normalized information gain $x \in [0,1]$, proving uniform convergence $1 - F_{\max}(x) = \frac{d-1}{N}(1 - \sqrt{1-x})^2 + O_d(N^{-2})$ as $N \to \infty$ (fixed $d \ge 2$) and uniform convergence $1 - F_{\max}(x) = x - 2\sqrt{N x(1-x)/d} + O_N(d^{-1})$ across the entire closed interval $x \in [0,1]$ as $d \to \infty$ (fixed $N \ge 1$).
 \end{enumerate}
 
-The paper is organized as follows. Section~\ref{sec:setup} establishes the model, covariant reduction, and exact matrix elements of $R_F^{(d)}$ and $R_G^{(d)}$. Section~\ref{sec:spectrum} proves the occupation-difference block decomposition and full exact spectrum (Theorem~\ref{thm:spectrum}). Section~\ref{sec:gap} proves strict top-eigenvalue simplicity, the exact spectral gap crossover at $p_* = 2/(2N+d)$, and quantitative stability (Theorem~\ref{thm:gap}). Section~\ref{sec:region} proves the Mi\v{s}ta-Fiur\'{a}\v{s}ek conjecture, determines the full 2D achievable region $\cR(N,d)$ (Theorem~\ref{thm:region}), and derives the asymptotic scaling laws (Corollary~\ref{cor:asymptotics}). Section~\ref{sec:verification} summarizes our four-layer verification architecture, and Appendix~\ref{app:repro} provides the complete reproducibility manifest, exact script coverage, and Lean~4.36.0 formalization inventory.
+The paper is organized as follows. Section~\ref{sec:setup} establishes the model, explicit Borel covariant reduction, finite-design realization, and exact matrix elements of $R_F^{(d)}$ and $R_G^{(d)}$. Section~\ref{sec:spectrum} proves the occupation-difference block decomposition and full exact spectrum (Theorem~\ref{thm:spectrum}). Section~\ref{sec:gap} proves strict top-eigenvalue simplicity, the exact spectral gap crossover at $p_* = 2/(2N+d)$, sharp quantitative stability (Theorem~\ref{thm:gap}), and endpoint Pareto uniqueness. Section~\ref{sec:region} determines the full 2D achievable region $\cR(N,d)$ (Theorem~\ref{thm:region}) and derives the uniform asymptotic scaling laws (Corollary~\ref{cor:asymptotics}). Section~\ref{sec:verification} summarizes our exact rational and high-precision benchmarks, and Appendix~\ref{app:repro} provides the reproducibility manifest, exact script coverage matrix, and inventory of supporting Lean~4.36.0 lemmas.
 
 \section{Problem Formulation and Direct Covariant Reduction}
 \label{sec:setup}
 
-Fix integers $N \ge 1$ and $d \ge 2$, and let $\cH^{(d)} = \mathbb{C}^d$ carry the standard orthonormal basis $\{\ket{0},\ket{1},\dots,\ket{d-1}\}$. Let $\SymH{N}{d} \subset (\cH^{(d)})^{\otimes N}$ be the completely symmetric subspace of dimension
+Fix integers $N \ge 1$ and $d \ge 2$, and set the recurring dimension shorthands
+\begin{equation}
+\label{eq:SL-def}
+S := N + d, \qquad L := N + d - 1 = S - 1.
+\end{equation}
+Let $\cH^{(d)} = \mathbb{C}^d$ carry the standard orthonormal basis $\{\ket{0},\ket{1},\dots,\ket{d-1}\}$, and let $\SymH{N}{d} \subset (\cH^{(d)})^{\otimes N}$ be the completely symmetric subspace of dimension
 \begin{equation}
 \label{eq:symdim}
 D(N,d) := \dim \SymH{N}{d} = \binom{N+d-1}{d-1}.
@@ -108,7 +117,7 @@ An orthonormal basis of $\SymH{N}{d}$ is given by the occupation-number states $
 \end{equation}
 where $S_N = (N!)^{-1} \sum_{\pi \in \mathfrak{S}_N} P_\pi^{(N)}$ is the symmetrizer on $(\cH^{(d)})^{\otimes N}$. Let $\SymP{N}{d} := \sum_{|\mathbf{n}|=N} \ketbra{\mathbf{n};N}{\mathbf{n};N}$ denote the orthogonal projector onto $\SymH{N}{d}$.
 
-Let $\psi(g) := \ketbra{\psi(g)}{\psi(g)}$ with $\ket{\psi(g)} = U_d(g)\ket{0}$ for $g \in \SU(d)$, where $dg$ denotes the normalized Haar probability measure on $\SU(d)$. A general \emph{partial estimation instrument} on $N$ identical pure qudits consists of a measurable space $(\mathcal{X}, \Sigma)$, a completely positive instrument $\mathcal{E}$ taking values in completely positive maps $\mathcal{L}(\SymH{N}{d}) \to \mathcal{L}(\cH^{(d)})$ satisfying the trace-preservation condition $\int_{\mathcal{X}} \mathcal{E}(dx)^\dagger(\id_{\mathrm{out}}) = \SymP{N}{d}$, and a measurable family of normalized density-operator estimates $\sigma_x \in \mathcal{D}(\cH^{(d)})$ ($x \in \mathcal{X}$). For any such instrument, the mean output fidelity $F$ and mean estimation fidelity $G$ are defined by
+Let $\psi(g) := \ketbra{\psi(g)}{\psi(g)}$ with $\ket{\psi(g)} = U_d(g)\ket{0}$ for $g \in \SU(d)$, where $dg$ denotes the normalized Haar probability measure on $\SU(d)$. A general \emph{partial estimation instrument} on $N$ identical pure qudits consists of a measurable space $(\mathcal{X}, \Sigma)$, a completely positive instrument $\mathcal{E}$ taking values in completely positive maps $\mathcal{L}(\SymH{N}{d}) \to \mathcal{L}(\cH^{(d)})$ satisfying the trace-preservation condition $\int_{\mathcal{X}} \mathcal{E}(dx)^\dagger(\id_{\mathrm{out}}) = \SymP{N}{d}$, and a Borel measurable family of normalized density-operator estimates $\sigma_x \in \mathcal{D}(\cH^{(d)})$ ($x \in \mathcal{X}$). For any such instrument, the mean output fidelity $F$ and mean estimation fidelity $G$ are defined by
 \begin{align}
 F(\mathcal{E}) &:= \int_{\SU(d)} \int_{\mathcal{X}} \Tr\Big[\psi(g)\, \mathcal{E}(dx)\big(\psi(g)^{\otimes N}\big)\Big]\, dg, \label{eq:F-gen}\\
 G(\mathcal{E}, \sigma) &:= \int_{\SU(d)} \int_{\mathcal{X}} \Tr\Big[\mathcal{E}(dx)\big(\psi(g)^{\otimes N}\big)\Big]\, \Tr\big[\psi(g)\sigma_x\big]\, dg. \label{eq:G-gen}
@@ -117,13 +126,14 @@ Let $\cR(N,d) \subset [0,1]^2$ denote the set of all pairs $(G(\mathcal{E},\sigm
 
 By the Choi-Jamio\l{}kowski isomorphism~\cite{Jamiolkowski72,Choi75}, each completely positive map $\mathcal{E}(dx) : \mathcal{L}(\SymH{N}{d}) \to \mathcal{L}(\cH^{(d)})$ corresponds uniquely to a positive semidefinite operator-valued measure $\chi(dx)$ on $\SymH{N}{d} \otimes \cH^{(d)}$ via
 \begin{equation}
-\mathcal{E}(dx)(\rho) = \Tr_{\mathrm{in}}\!\left[\chi(dx)\left(\rho^{T} \otimes \id_{\mathrm{out}}\right)\right],
+\mathcal{E}(dx)(\tau) = \Tr_{\mathrm{in}}\!\left[\chi(dx)\left(\tau^{T} \otimes \id_{\mathrm{out}}\right)\right],
 \end{equation}
 where transposition $(\cdot)^T$ is taken with respect to the occupation-number basis~\eqref{eq:occ-basis}. Define the two Hermitian operators on $\SymH{N}{d} \otimes \cH^{(d)}$:
 \begin{align}
 R_F^{(d)} &:= \int_{\SU(d)} \big(\psi(g)^{\otimes N}\big)^T \otimes \psi(g)\, dg, \label{eq:RF-def}\\
 R_G^{(d)} &:= \int_{\SU(d)} \big(\psi(g)^{\otimes N}\big)^T \otimes \id_{\mathrm{out}} \, |\braket{\psi(g)}{0}|^2\, dg = \Tr_{\mathrm{out}}\!\left[R_F^{(d)}(\SymP{N}{d} \otimes \ketbra{0}{0})\right] \otimes \id_{\mathrm{out}}. \label{eq:RG-def}
 \end{align}
+Recall that a finite \emph{weighted complex projective $t$-design} in $\mathbb{C}P^{d-1}$ is a finite collection $\{(\omega_m, \ket{\phi_m})\}_{m=1}^M$ of unit vectors $\ket{\phi_m} \in \mathbb{C}^d$ with nonnegative normalized weights $\omega_m \ge 0$, $\sum_{m=1}^M \omega_m = 1$, satisfying $\sum_{m=1}^M \omega_m \ketbra{\phi_m}{\phi_m}^{\otimes t} = \int_{\SU(d)} \psi(g)^{\otimes t}\, dg = \SymP{t}{d}/D(t,d)$.
 
 \begin{proposition}[Direct Covariant Reduction and Finite-Design Realizability]
 \label{prop:covariant}
@@ -132,22 +142,47 @@ For every $N \ge 1$ and $d \ge 2$, the achievable fidelity region $\cR(N,d)$ equ
 \label{eq:R-JNR}
 \cR(N,d) = \Big\{ \big(\Tr[\chi R_G^{(d)}],\, \Tr[\chi R_F^{(d)}]\big) : \chi \in \mathcal{L}(\SymH{N}{d} \otimes \cH^{(d)}),\ \chi \ge 0,\ \Tr[\chi] = D(N,d) \Big\}.
 \end{equation}
-Moreover, every $(G,F) \in \cR(N,d)$ is achieved by a covariant continuous instrument and also by a finite-outcome instrument supported on any complex projective $(N+1)$-design in $\mathbb{C}P^{d-1}$.
+Moreover, every $(G,F) \in \cR(N,d)$ is achieved by a covariant continuous instrument and also by a finite-outcome instrument supported on any weighted complex projective $N$-design in $\mathbb{C}P^{d-1}$; if the support is a weighted projective $(N+1)$-design, the resulting finite-outcome instrument achieves the exact same fidelities $(G,F)$ on every individual input state $\ket{\psi} \in \mathbb{C}^d$ (not only on Haar average).
 \end{proposition}
 
 \begin{proof}
-Let $(\mathcal{E}, \sigma)$ be any partial estimation instrument with Choi measure $\chi(dx) \ge 0$. Trace preservation $\int_{\mathcal{X}} \Tr_{\mathrm{out}}[\chi(dx)] = \SymP{N}{d}$ implies $\int_{\mathcal{X}} \Tr[\chi(dx)] = \Tr[\SymP{N}{d}] = D(N,d)$. For each $x \in \mathcal{X}$, spectrally decompose the mixed estimate $\sigma_x = \sum_{s=1}^d q_{x,s} \ketbra{\phi_{x,s}}{\phi_{x,s}}$ ($q_{x,s} \ge 0$, $\sum_{s=1}^d q_{x,s} = 1$), and choose a measurable unitary $h_{x,s} \in \SU(d)$ such that $\ket{\phi_{x,s}} = U_d(h_{x,s})\ket{0}$. Define the single operator on $\SymH{N}{d} \otimes \cH^{(d)}$:
-\begin{equation}
-\chi := \int_{\mathcal{X}} \sum_{s=1}^d q_{x,s} \Big(U_d^*(h_{x,s}^{-1})^{\otimes N} \otimes U_d(h_{x,s}^{-1})\Big)\, \chi(dx)\, \Big(U_d^T(h_{x,s}^{-1})^{\otimes N} \otimes U_d^\dagger(h_{x,s}^{-1})\Big).
-\end{equation}
-Then $\chi \ge 0$ as a convex integral of unitarily conjugated positive semidefinite operators, and $\Tr[\chi] = \int_{\mathcal{X}} \sum_{s=1}^d q_{x,s} \Tr[\chi(dx)] = \int_{\mathcal{X}} \Tr[\chi(dx)] = D(N,d)$. Since $(U_d(h)^{\otimes N} \psi(g)^{\otimes N} U_d^\dagger(h)^{\otimes N})^T = U_d^*(h)^{\otimes N} (\psi(g)^{\otimes N})^T U_d^T(h)^{\otimes N}$, substituting $g \mapsto h_{x,s} g$ and invoking left-invariance of the Haar measure $dg$ yields
-\begin{align}
-F(\mathcal{E}) &= \int_{\mathcal{X}} \sum_{s=1}^d q_{x,s} \int_{\SU(d)} \Tr\!\left[\chi(dx)\Big((\psi(h_{x,s}g)^{\otimes N})^T \otimes \psi(h_{x,s}g)\Big)\right] dg = \Tr[\chi R_F^{(d)}], \\
-G(\mathcal{E},\sigma) &= \int_{\mathcal{X}} \sum_{s=1}^d q_{x,s} \int_{\SU(d)} \Tr\!\left[\chi(dx)\Big((\psi(h_{x,s}g)^{\otimes N})^T \otimes \id_{\mathrm{out}}\Big)\right] |\braket{\psi(h_{x,s}g)}{U_d(h_{x,s})0}|^2 dg = \Tr[\chi R_G^{(d)}].
-\end{align}
-Conversely, given any $\chi \ge 0$ with $\Tr[\chi] = D(N,d)$, define the covariant instrument density $\chi(h) := (U_d^*(h)^{\otimes N} \otimes U_d(h)) \chi (U_d^T(h)^{\otimes N} \otimes U_d^\dagger(h))$ paired with the pure estimate $\ket{\psi(h)} = U_d(h)\ket{0}$ for $h \in \SU(d)$. The operator $A := \int_{\SU(d)} \Tr_{\mathrm{out}}[\chi(h)]\, dh$ satisfies $U_d^*(g)^{\otimes N} A U_d^T(g)^{\otimes N} = A$ for all $g \in \SU(d)$. Because the symmetric representation $g \mapsto U_d^*(g)^{\otimes N}$ is irreducible on $\SymH{N}{d}$, Schur's lemma implies $A = c\, \SymP{N}{d}$, and taking traces gives $c = \Tr[\chi]/D(N,d) = 1$, proving trace preservation. By left-invariance of $dg$ again, this covariant instrument achieves $F = \Tr[\chi R_F^{(d)}]$ and $G = \Tr[\chi R_G^{(d)}]$.
+Let $(\mathcal{E}, \sigma)$ be any partial estimation instrument with Choi measure $\chi(dx) \ge 0$. Trace preservation $\int_{\mathcal{X}} \Tr_{\mathrm{out}}[\chi(dx)] = \SymP{N}{d}$ implies $\int_{\mathcal{X}} \Tr[\chi(dx)] = \Tr[\SymP{N}{d}] = D(N,d)$.
 
-Finally, for finite-outcome realization, recall that by Seymour and Zaslavsky~\cite{SeymourZaslavsky84}, finite weighted complex projective $(N+1)$-designs $\{(\omega_m, \ket{\phi_m})\}_{m=1}^M$ exist for all $N \ge 1$ and $d \ge 2$, meaning that $\sum_{m=1}^M \omega_m \ketbra{\phi_m}{\phi_m}^{\otimes (N+1)} = \int_{\SU(d)} \psi(g)^{\otimes(N+1)} dg = \SymP{N+1}{d}/D(N+1,d)$. Choosing unitaries $h_m \in \SU(d)$ with $U_d(h_m)\ket{0} = \ket{\phi_m}$, averaging $\chi$ over the stabilizer subgroup $\mathrm{U}(d-1) \subset \SU(d)$ of $\ket{0}$ leaves both $R_F^{(d)}$ and $R_G^{(d)}$ invariant and replaces $\chi$ by a $\mathrm{U}(d-1)$-invariant generator $\bar{\chi}$ (which for the optimal state~\eqref{eq:opt-vec} is already $\mathrm{U}(d-1)$-invariant). Then $\chi_m := \omega_m (U_d^*(h_m)^{\otimes N} \otimes U_d(h_m))\bar{\chi}(U_d^T(h_m)^{\otimes N} \otimes U_d^\dagger(h_m))$ depends only on the ray $\ketbra{\phi_m}{\phi_m}$, satisfies $\sum_{m=1}^M \Tr_{\mathrm{out}}[\chi_m] = \SymP{N}{d}$ (an exact polynomial identity of degree $N$ in $(\ket{\phi_m}, \bra{\phi_m})$, hence preserved by any $(N+1)$-design), and yields the exact same fidelities $(\Tr[\bar{\chi} R_G^{(d)}], \Tr[\bar{\chi} R_F^{(d)}])$.
+To decompose the mixed estimates $\sigma_x$ in a manifestly Borel measurable way, define for each $s \in \{0,\dots,d-1\}$ the vector $w_s(x) := \sqrt{\sigma_x}\ket{s}$ (Borel measurable in $x$ because the positive square root is continuous on positive semidefinite matrices), its squared norm $q_s(x) := \|w_s(x)\|^2 \ge 0$, and the unit vector $\ket{\phi_s(x)} := q_s(x)^{-1/2} w_s(x)$ when $q_s(x) > 0$ and $\ket{\phi_s(x)} := \ket{0}$ when $q_s(x) = 0$. Then $\sum_{s=0}^{d-1} q_s(x) = \Tr[\sigma_x] = 1$ and $\sum_{s=0}^{d-1} q_s(x)\ketbra{\phi_s(x)}{\phi_s(x)} = \sqrt{\sigma_x}\big(\sum_{s=0}^{d-1}\ketbra{s}{s}\big)\sqrt{\sigma_x} = \sigma_x$. To lift unit vectors to $\SU(d)$ in a Borel manner, partition the unit sphere $S(\mathbb{C}^d)$ into $d$ disjoint Borel sets $B_j := \{\ket{\phi} \in S(\mathbb{C}^d) : \braket{j}{\phi} \neq 0 \text{ and } \braket{i}{\phi} = 0 \text{ for all } i < j\}$ ($0 \le j \le d-1$). On $B_j$, placing $\ket{\phi}$ first followed by $\{\ket{i} : i \neq j\}$ in increasing index order yields a linearly independent tuple (since $\braket{j}{\phi} \neq 0$); applying Gram-Schmidt orthonormalization gives a unitary matrix whose first column is $\ket{\phi}$, and multiplying its last column by the inverse of its determinant (using $d \ge 2$) produces a Borel map $U : S(\mathbb{C}^d) \to \SU(d)$ with $U(\ket{\phi})\ket{0} = \ket{\phi}$. Setting $h_{x,s} := U(\ket{\phi_s(x)}) \in \SU(d)$ makes $x \mapsto h_{x,s}$ Borel measurable.
+
+Define the single operator on $\SymH{N}{d} \otimes \cH^{(d)}$:
+\begin{equation}
+\chi := \int_{\mathcal{X}} \sum_{s=0}^{d-1} q_s(x) \Big(U_d^*(h_{x,s}^{-1})^{\otimes N} \otimes U_d(h_{x,s}^{-1})\Big)\, \chi(dx)\, \Big(U_d^T(h_{x,s}^{-1})^{\otimes N} \otimes U_d^\dagger(h_{x,s}^{-1})\Big).
+\end{equation}
+Then $\chi \ge 0$ as a convex integral of unitarily conjugated positive semidefinite operators, and $\Tr[\chi] = \int_{\mathcal{X}} \sum_{s=0}^{d-1} q_s(x) \Tr[\chi(dx)] = \int_{\mathcal{X}} \Tr[\chi(dx)] = D(N,d)$. Since $(U_d(h)^{\otimes N} \psi(g)^{\otimes N} U_d^\dagger(h)^{\otimes N})^T = U_d^*(h)^{\otimes N} (\psi(g)^{\otimes N})^T U_d^T(h)^{\otimes N}$, substituting $g \mapsto h_{x,s} g$ and invoking left-invariance of the Haar measure $dg$ yields
+\begin{align}
+F(\mathcal{E}) &= \int_{\mathcal{X}} \sum_{s=0}^{d-1} q_s(x) \int_{\SU(d)} \Tr\!\left[\chi(dx)\Big((\psi(h_{x,s}g)^{\otimes N})^T \otimes \psi(h_{x,s}g)\Big)\right] dg = \Tr[\chi R_F^{(d)}], \\
+G(\mathcal{E},\sigma) &= \int_{\mathcal{X}} \sum_{s=0}^{d-1} q_s(x) \int_{\SU(d)} \Tr\!\left[\chi(dx)\Big((\psi(h_{x,s}g)^{\otimes N})^T \otimes \id_{\mathrm{out}}\Big)\right] \nonumber\\
+&\qquad \times |\braket{\psi(h_{x,s}g)}{U_d(h_{x,s})0}|^2\, dg = \Tr[\chi R_G^{(d)}].
+\end{align}
+
+Conversely, given any $\chi \ge 0$ with $\Tr[\chi] = D(N,d)$, define the covariant instrument density $\chi(h) := W(h)\chi W(h)^\dagger$ where $W(h) := U_d^*(h)^{\otimes N} \otimes U_d(h)$, paired with the pure estimate $\ket{\psi(h)} = U_d(h)\ket{0}$ for $h \in \SU(d)$. The operator $A := \int_{\SU(d)} \Tr_{\mathrm{out}}[\chi(h)]\, dh$ satisfies $U_d^*(g)^{\otimes N} A U_d^T(g)^{\otimes N} = A$ for all $g \in \SU(d)$. Because the symmetric representation $g \mapsto U_d^*(g)^{\otimes N}$ is irreducible on $\SymH{N}{d}$, Schur's lemma implies $A = c\, \SymP{N}{d}$, and taking traces gives $c = \Tr[\chi]/D(N,d) = 1$, proving trace preservation. By left-invariance of $dg$ again, this covariant instrument achieves $F = \Tr[\chi R_F^{(d)}]$ and $G = \Tr[\chi R_G^{(d)}]$.
+
+Finally, for finite-outcome realization, let $K := \{k \in \SU(d) : U_d(k)\ketbra{0}{0}U_d^\dagger(k) = \ketbra{0}{0}\} = \mathrm{S}(\Ugrp(1) \times \Ugrp(d-1)) \cong \Ugrp(d-1)$ be the ray stabilizer of $P_0 := \ketbra{0}{0}$ in $\SU(d)$, with normalized Haar measure $dk$. Because $W(k)$ commutes with both $R_F^{(d)}$ and $R_G^{(d)}$ for all $k \in K$, replacing $\chi$ by the $K$-twirled generator $\bar{\chi} := \int_K W(k)\chi W(k)^\dagger\, dk \ge 0$ preserves $\Tr[\bar{\chi}] = D(N,d)$ and both fidelities $(\Tr[\bar{\chi} R_G^{(d)}], \Tr[\bar{\chi} R_F^{(d)}])$. (Notice that the optimal rank-one generator $\ketbra{v_*(p)}{v_*(p)}$ in~\eqref{eq:opt-vec} is already $K$-invariant without twirling, since $W(k)\ket{v_*(p)} = e^{-i(N-1)\theta_0}\ket{v_*(p)}$ for $U_d(k) = e^{i\theta_0}\ketbra{0}{0} \oplus V$ with $V \in \Ugrp(d-1)$.)
+
+Let $\{(\omega_m, \ket{\phi_m})\}_{m=1}^M$ be any finite weighted complex projective $N$-design in $\mathbb{C}P^{d-1}$ (which exists for every $N \ge 1$ and $d \ge 2$ by Seymour and Zaslavsky~\cite{SeymourZaslavsky84}), and choose $h_m \in \SU(d)$ with $U_d(h_m)\ket{0} = \ket{\phi_m}$. Set $\chi_m := \omega_m W(h_m)\bar{\chi}W(h_m)^\dagger \ge 0$ paired with the pure estimate $\ket{\phi_m}$. Because $\bar{\chi}$ is $K$-invariant, $\chi_m$ depends only on the ray $P_m := \ketbra{\phi_m}{\phi_m}$ and not on the choice of $h_m$. Write $A_0 := \Tr_{\mathrm{out}}[\bar{\chi}] \in \mathcal{L}(\SymH{N}{d})$. Then $A_0$ commutes with $U_d^*(k)^{\otimes N}$ for all $k \in K$. Under $K$, the symmetric subspace decomposes into pairwise non-isomorphic irreducible $K$-subspaces $\SymH{N}{d} = \bigoplus_{r=0}^N \mathcal{W}_r$, where $\mathcal{W}_r = \mathrm{span}\{\ket{\mathbf{n};N} : n_0 = r\}$. By Schur's lemma, $A_0 = \sum_{r=0}^N a_r Q_r(P_0)$ for scalars $a_r \ge 0$, where for any rank-$1$ projector $P = \ketbra{\phi}{\phi}$ on $\mathbb{C}^d$,
+\begin{equation}
+Q_r(P) := \SymP{N}{d}\left(\sum_{\substack{J \subset \{1,\dots,N\} \\ |J| = r}} \bigotimes_{i \in J} P^T \otimes \bigotimes_{i \notin J} (\id_d - P^T)\right)\SymP{N}{d}
+\end{equation}
+is the orthogonal projector onto the $r$-fold occupation subspace of $P^T$. Because $\id_d = \Tr[P]\id_d$ is linear in $P$, every matrix entry of $Q_r(P)$ is a homogeneous polynomial of degree $N$ in the entries of $P = \ketbra{\phi}{\phi}$. Consequently,
+\begin{align}
+\sum_{m=1}^M \Tr_{\mathrm{out}}[\chi_m] &= \sum_{m=1}^M \omega_m \sum_{r=0}^N a_r Q_r(P_m) = \int_{\SU(d)} \sum_{r=0}^N a_r Q_r(\psi(h))\, dh \nonumber\\
+&= \int_{\SU(d)} \Tr_{\mathrm{out}}[W(h)\bar{\chi}W(h)^\dagger]\, dh = \SymP{N}{d}
+\end{align}
+holds identically for every weighted projective $N$-design, proving trace preservation. Moreover, by left-invariance of $dg$ under $g \mapsto h_m g$, each individual outcome $m$ contributes $\omega_m \Tr[\bar{\chi} R_F^{(d)}]$ to $F$ and $\omega_m \Tr[\bar{\chi} R_G^{(d)}]$ to $G$, so summing over $m$ with $\sum_{m=1}^M \omega_m = 1$ yields the exact Haar-averaged fidelities $(\Tr[\bar{\chi} R_G^{(d)}], \Tr[\bar{\chi} R_F^{(d)}])$. Finally, if $\{(\omega_m, \ket{\phi_m})\}_{m=1}^M$ is a weighted projective $(N+1)$-design, then for any fixed input state $\ket{\psi} \in \mathbb{C}^d$, the single-state estimation fidelity
+\begin{equation}
+\sum_{m=1}^M \omega_m \Tr\!\left[\sum_{r=0}^N a_r Q_r(P_m)\big(\ketbra{\psi}{\psi}^{\otimes N}\big)^T\right] \Tr[P_m\ketbra{\psi}{\psi}]
+\end{equation}
+is a homogeneous polynomial of degree $N+1$ in $P_m$. For the single-state output fidelity, note that $(W(h_m)\bar{\chi}W(h_m)^\dagger)^{T_N} = U_d(h_m)^{\otimes(N+1)} \bar{\chi}^{T_N} U_d^\dagger(h_m)^{\otimes(N+1)}$ and that conjugation $X \mapsto W(h)XW(h)^\dagger$ is invariant under global phases $h \mapsto e^{i\alpha}h$, so $K$-invariance of $\bar{\chi}$ is equivalent to invariance of $\bar{\chi}^{T_N} \in \mathrm{End}((\mathbb{C}^d)^{\otimes(N+1)})$ under the full unitary stabilizer $\widetilde{K} := \Ugrp(1)\times\Ugrp(d-1) \subset \Ugrp(d)$. On $(\mathbb{C}\ket{0} \oplus \mathbb{C}^{d-1})^{\otimes(N+1)}$, $\Ugrp(1)$-invariance preserves the number of $\ket{0}$ factors and Schur-Weyl duality for $\Ugrp(d-1)$ shows that the $\widetilde{K}^{\otimes(N+1)}$-commutant is spanned by operators $P_\pi\big(\bigotimes_{i \in J} P_0 \otimes \bigotimes_{i \notin J} (\id_d - P_0)\big)$ ($\pi \in \mathfrak{S}_{N+1}$, $J \subset \{1,\dots,N+1\}$). Conjugating by $U_d(h_m)^{\otimes(N+1)}$ commutes with $P_\pi$ and replaces $P_0$ by $P_m$, so the single-state output fidelity
+\begin{equation}
+\sum_{m=1}^M \omega_m \Tr\!\left[\big(W(h_m)\bar{\chi}W(h_m)^\dagger\big)^{T_N}\ketbra{\psi}{\psi}^{\otimes(N+1)}\right]
+\end{equation}
+is also a homogeneous polynomial of degree $N+1$ in $P_m$ (using $\id_d = \Tr[P_m]\id_d$). Hence for both fidelities the $(N+1)$-design average equals the $\SU(d)$-invariant Haar integral over $h$ and is identical for every pure input state $\ket{\psi}$.
 \end{proof}
 
 We now record the explicit matrix elements of $R_F^{(d)}$ and $R_G^{(d)}$ in the occupation-number basis. By irreducibility of $\SymH{N+1}{d}$ under $U_d(g)^{\otimes (N+1)}$ and Schur's lemma, $\int_{\SU(d)} \psi(g)^{\otimes (N+1)} dg = D(N+1,d)^{-1}\SymP{N+1}{d}$~\cite{Fiurasek04}. Since $\SymP{N+1}{d}$ is real symmetric in the basis~\eqref{eq:occ-basis}, partial transposition on the first $N$ subsystems equals partial transposition on the output subsystem:
@@ -163,12 +198,12 @@ T_p := (N+1)D(N+1,d)\, R_p^{(d)} = p\, T_F + (1-p)\, T_G,
 where $T_F := (N+1)(\SymP{N+1}{d})^{T_{\mathrm{out}}}$ and $T_G := (N+1)D(N+1,d) R_G^{(d)}$, simplifies cleanly via the binomial ratio identity
 \begin{equation}
 \label{eq:binom-cancel}
-\frac{D(N,d)}{(N+1)D(N+1,d)} = \frac{\binom{N+d-1}{d-1}}{(N+1)\binom{N+d}{d-1}} = \frac{1}{N+d},
+\frac{D(N,d)}{(N+1)D(N+1,d)} = \frac{\binom{N+d-1}{d-1}}{(N+1)\binom{N+d}{d-1}} = \frac{1}{N+d} = \frac{1}{S},
 \end{equation}
-proved universally in Lean~4.36.0 as \texttt{binomial\_ratio\_cancellation}. Consequently, writing $\hat{\chi} := \chi / D(N,d)$ (a density operator on $\SymH{N}{d} \otimes \cH^{(d)}$ with $\Tr[\hat{\chi}] = 1$), we have the exact identity
+backed in Lean~4.36.0 by the integer lemma \texttt{binomial\_ratio\_cancellation}. Writing $\rho := \chi / D(N,d)$ for the normalized covariant generator (a density operator on $\SymH{N}{d} \otimes \cH^{(d)}$ with $\rho \ge 0$ and $\Tr[\rho] = 1$), we obtain the exact identity
 \begin{equation}
 \label{eq:FG-rescaled}
-F(\chi) = \frac{\Tr[\hat{\chi} T_F]}{N+d}, \qquad G(\chi) = \frac{\Tr[\hat{\chi} T_G]}{N+d}, \qquad p F(\chi) + (1-p) G(\chi) = \frac{\Tr[\hat{\chi} T_p]}{N+d}.
+F(\rho) = \frac{\Tr[\rho T_F]}{S}, \qquad G(\rho) = \frac{\Tr[\rho T_G]}{S}, \qquad p F(\rho) + (1-p) G(\rho) = \frac{\Tr[\rho T_p]}{S}.
 \end{equation}
 
 \section{Exact Occupation-Difference Block Decomposition and Full Spectrum}
@@ -223,35 +258,42 @@ d\binom{N+d-2}{d-2} + d\binom{N+d-2}{d-1} = d\binom{N+d-1}{d-1} = d\, D(N,d),
 \end{equation}
 accounting for the entire Hilbert space.
 
+In Theorem~\ref{thm:spectrum} below, eigenvalue listings are understood as spectral multisets: whenever two distinct branches coincide numerically for a specific parameter choice, their multiplicities add.
+
 \begin{theorem}[Complete Exact Spectrum of $R_p^{(d)}$ for All $N \ge 1, d \ge 2$]
 \label{thm:spectrum}
-Let $N \ge 1$, $d \ge 2$, and $p \in [0,1]$. In the orthogonal decomposition $\SymH{N}{d} \otimes \cH^{(d)} = \bigoplus_{\mathbf{c} \in \mathcal{C}(N,d)} \cV_{\mathbf{c}}$, the operator $T_p = (N+1)D(N+1,d)R_p^{(d)}$ acts as follows:
+Let $N \ge 1$, $d \ge 2$, $S = N + d$, $L = N + d - 1$, and $p \in [0,1]$. In the orthogonal decomposition $\SymH{N}{d} \otimes \cH^{(d)} = \bigoplus_{\mathbf{c} \in \mathcal{C}(N,d)} \cV_{\mathbf{c}}$, the operator $T_p = (N+1)D(N+1,d)R_p^{(d)}$ acts as follows:
 \begin{enumerate}
 \item[(a)] \textbf{Boundary $1$-dimensional blocks ($\mathbf{c} \in \mathcal{C}_{\mathrm{bd}}(N,d)$):}
 \begin{itemize}
 \item If $c_0 = -1$ ($n_0 = 0$), the eigenvalue is $\lambda = 1$, with multiplicity $\binom{N+d-2}{d-2}$.
 \item If $c_r = -1$ for some $r \in \{1,\dots,d-1\}$, the eigenvalue is $p + (1-p)(n_0 + 1)$ for $n_0 \in \{0,\dots,N\}$, with multiplicity $(d-1)\binom{N-n_0+d-3}{d-3}$ when $d \ge 3$, and multiplicity $\delta_{n_0, N}$ (i.e., $1$ at $n_0=N$ and $0$ for $n_0 < N$) when $d = 2$.
 \end{itemize}
-\item[(b)] \textbf{Interior $d$-dimensional blocks ($\mathbf{c} \in \mathcal{C}_{\mathrm{int}}(N,d)$):} Set $a := c_0 + 1 \in \{1,\dots,N\}$ and $b := N + d - 1 - a \ge d - 1$. Define the vector $\ket{v(\mathbf{c})} := \sum_{k=0}^{d-1} \sqrt{c_k + 1}\, \ket{e_k(\mathbf{c})} \in \cV_{\mathbf{c}}$, which has constant squared norm $\|v(\mathbf{c})\|^2 = N + d - 1$. Then
+\item[(b)] \textbf{Interior $d$-dimensional blocks ($\mathbf{c} \in \mathcal{C}_{\mathrm{int}}(N,d)$):} Set $a := c_0 + 1 \in \{1,\dots,N\}$ and $b := L - a = N + d - 1 - a \ge d - 1$. Define $\ket{v(\mathbf{c})} := \sum_{k=0}^{d-1} \sqrt{c_k + 1}\, \ket{e_k(\mathbf{c})} \in \cV_{\mathbf{c}}$, which has constant squared norm $\|v(\mathbf{c})\|^2 = L$. Then
 \begin{equation}
 \label{eq:block-rank2}
 T_p\big|_{\cV_{\mathbf{c}}} = \big(p + (1-p)a\big)\id_{\cV_{\mathbf{c}}} + p\ketbra{v(\mathbf{c})}{v(\mathbf{c})} + (1-p)\ketbra{e_0(\mathbf{c})}{e_0(\mathbf{c})}.
 \end{equation}
 With $\ket{u_\perp(\mathbf{c})} := b^{-1/2}\sum_{k=1}^{d-1} \sqrt{c_k + 1}\, \ket{e_k(\mathbf{c})}$, the operator $T_p|_{\cV_{\mathbf{c}}}$ acts as:
 \begin{itemize}
-\item the scalar $p + (1-p)a$ on the $(d-2)$-dimensional orthogonal complement of the two-dimensional subspace $\mathrm{span}\{\ket{e_0(\mathbf{c})}, \ket{u_\perp(\mathbf{c})}\}$ (empty when $d=2$), and
+\item the scalar $p + (1-p)a$ on the $(d-2)$-dimensional orthogonal complement of the active plane $\mathrm{span}\{\ket{e_0(\mathbf{c})}, \ket{u_\perp(\mathbf{c})}\}$ (empty when $d=2$), and
 \item the $2 \times 2$ real symmetric matrix
 \begin{equation}
 \label{eq:M-block}
-M(a) := \begin{pmatrix} a + 1 & p\sqrt{a(N + d - 1 - a)} \\ p\sqrt{a(N + d - 1 - a)} & (1-p)a + p(N + d - a) \end{pmatrix}
+M(a) := \begin{pmatrix} a + 1 & p\sqrt{a(L - a)} \\ p\sqrt{a(L - a)} & (1-p)a + p(S - a) \end{pmatrix}
 \end{equation}
 on $\mathrm{span}\{\ket{e_0(\mathbf{c})}, \ket{u_\perp(\mathbf{c})}\}$, whose exact eigenvalues are
 \begin{equation}
 \label{eq:mu-pm}
-\mu_{\pm}(a; N, d, p) = (1-p)a + \frac{1 + p(N+d) \pm \sqrt{\big(1 - p(N+d)\big)^2 + 4p(1-p)a}}{2}.
+\mu_{\pm}(a; N, d, p) = (1-p)a + \frac{1 + pS \pm \sqrt{(1 - pS)^2 + 4p(1-p)a}}{2}.
 \end{equation}
 \end{itemize}
-Each value $a \in \{1,\dots,N\}$ occurs with block multiplicity $m_{\mathrm{int}}(a) := \binom{N - a + d - 2}{d - 2}$ (hence total degenerate multiplicity $(d-2)m_{\mathrm{int}}(a)$ and multiplicity $m_{\mathrm{int}}(a)$ for each of $\mu_+$ and $\mu_-$).
+Each value $a \in \{1,\dots,N\}$ occurs with block multiplicity $m_{\mathrm{int}}(a) := \binom{N - a + d - 2}{d - 2}$ (contributing $(d-2)m_{\mathrm{int}}(a)$ to the degenerate branch and $m_{\mathrm{int}}(a)$ each to $\mu_+$ and $\mu_-$).
+\item[(c)] \textbf{Explicit endpoint spectra:} At the two extreme weights $p = 0$ and $p = 1$, collecting coincident branches gives
+\begin{align}
+\operatorname{spec}(T_0) &= \left\{ j + 1 \text{ with mult.\ } d\binom{N - j + d - 2}{d - 2} : j \in \{0, 1, \dots, N\} \right\}, \label{eq:spec-p0}\\
+\operatorname{spec}(T_1) &= \left\{ S \text{ with mult.\ } \binom{N + d - 2}{d - 1},\; 1 \text{ with mult.\ } dD(N,d) - \binom{N + d - 2}{d - 1} \right\}. \label{eq:spec-p1}
+\end{align}
 \end{enumerate}
 The spectrum of $R_p^{(d)}$ is obtained by dividing every eigenvalue above by $(N+1)D(N+1,d)$.
 \end{theorem}
@@ -261,46 +303,47 @@ Part (a) follows immediately from Lemma~\ref{lem:matrix-elements}: on a boundary
 
 For part (b), let $\mathbf{c} \in \mathcal{C}_{\mathrm{int}}(N,d)$. By~\eqref{eq:TF-elt}, the $(k,j)$ entry of $T_F|_{\cV_{\mathbf{c}}}$ is $\delta_{kj} + \sqrt{(c_k+1)(c_j+1)}$, so $T_F|_{\cV_{\mathbf{c}}} = \id_{\cV_{\mathbf{c}}} + \ketbra{v(\mathbf{c})}{v(\mathbf{c})}$. By~\eqref{eq:TG-elt}, the diagonal entry of $T_G|_{\cV_{\mathbf{c}}}$ at $\ket{e_k(\mathbf{c})} = \ket{\mathbf{c}+\mathbf{e}_k;N}\ket{k}$ is $c_0 + 1 + \delta_{k,0} = a + \delta_{k,0}$, so $T_G|_{\cV_{\mathbf{c}}} = a\id_{\cV_{\mathbf{c}}} + \ketbra{e_0(\mathbf{c})}{e_0(\mathbf{c})}$. Forming $p T_F + (1-p) T_G$ yields~\eqref{eq:block-rank2}.
 
-Next, $\|v(\mathbf{c})\|^2 = \sum_{k=0}^{d-1} (c_k + 1) = (N-1) + d = N + d - 1$, and $b := \|v(\mathbf{c})\|^2 - a = N + d - 1 - a \ge d - 1 \ge 1$ since $a \le N$. Hence $\ket{u_\perp(\mathbf{c})}$ is a unit vector orthogonal to $\ket{e_0(\mathbf{c})}$, and $\ket{v(\mathbf{c})} = \sqrt{a}\ket{e_0(\mathbf{c})} + \sqrt{b}\ket{u_\perp(\mathbf{c})}$. Any vector $\ket{w} \in \cV_{\mathbf{c}}$ orthogonal to $\mathrm{span}\{\ket{e_0(\mathbf{c})}, \ket{u_\perp(\mathbf{c})}\}$ is annihilated by both $\ketbra{e_0(\mathbf{c})}{e_0(\mathbf{c})}$ and $\ketbra{v(\mathbf{c})}{v(\mathbf{c})}$, so $T_p\ket{w} = (p + (1-p)a)\ket{w}$. On the $2$-dimensional subspace $\mathrm{span}\{\ket{e_0(\mathbf{c})}, \ket{u_\perp(\mathbf{c})}\}$, evaluating~\eqref{eq:block-rank2} gives
+Next, $\|v(\mathbf{c})\|^2 = \sum_{k=0}^{d-1} (c_k + 1) = (N-1) + d = L$, and $b := L - a \ge d - 1 \ge 1$ since $a \le N$. Hence $\ket{u_\perp(\mathbf{c})}$ is a unit vector orthogonal to $\ket{e_0(\mathbf{c})}$, and $\ket{v(\mathbf{c})} = \sqrt{a}\ket{e_0(\mathbf{c})} + \sqrt{b}\ket{u_\perp(\mathbf{c})}$. Any vector $\ket{w} \in \cV_{\mathbf{c}}$ orthogonal to $\mathrm{span}\{\ket{e_0(\mathbf{c})}, \ket{u_\perp(\mathbf{c})}\}$ is annihilated by both $\ketbra{e_0(\mathbf{c})}{e_0(\mathbf{c})}$ and $\ketbra{v(\mathbf{c})}{v(\mathbf{c})}$, so $T_p\ket{w} = (p + (1-p)a)\ket{w}$. On $\mathrm{span}\{\ket{e_0(\mathbf{c})}, \ket{u_\perp(\mathbf{c})}\}$, evaluating~\eqref{eq:block-rank2} gives
 \begin{align}
 M_{11} &= p + (1-p)a + pa + (1-p) = a + 1, \\
-M_{12} &= M_{21} = p\sqrt{ab} = p\sqrt{a(N + d - 1 - a)}, \\
-M_{22} &= p + (1-p)a + pb = (1-p)a + p(N + d - a),
+M_{12} &= M_{21} = p\sqrt{ab} = p\sqrt{a(L - a)}, \\
+M_{22} &= p + (1-p)a + pb = (1-p)a + p(S - a),
 \end{align}
-establishing~\eqref{eq:M-block}. Its trace is $\Tr M(a) = 2(1-p)a + 1 + p(N+d)$, and its discriminant satisfies the exact polynomial identity (\texttt{discriminant\_identity} in Lean~4.36.0)
-\begin{align}
-(M_{11} - M_{22})^2 + 4 M_{12}^2
-&= \big(1 + 2pa - p(N+d)\big)^2 + 4p^2 a(N+d-1-a) \nonumber\\
-&= \big(1 - p(N+d)\big)^2 + 4p(1-p)a. \label{eq:disc-exact}
-\end{align}
-Taking $\frac{1}{2}(\Tr M(a) \pm \sqrt{\mathrm{Disc}})$ yields~\eqref{eq:mu-pm}. Finally, fixing $c_0 = a - 1 \in \{0,\dots,N-1\}$ leaves $(c_1,\dots,c_{d-1}) \in \mathbb{Z}_{\ge 0}^{d-1}$ summing to $N - 1 - c_0 = N - a$, giving $m_{\mathrm{int}}(a) = \binom{N - a + d - 2}{d - 2}$ blocks.
+establishing~\eqref{eq:M-block}. Its trace is $\Tr M(a) = 2(1-p)a + 1 + pS$, and its discriminant satisfies the exact polynomial identity (backed in Lean~4.36.0 by \texttt{discriminant\_identity})
+\begin{equation}
+\label{eq:disc-exact}
+(M_{11} - M_{22})^2 + 4 M_{12}^2 = (1 + 2pa - pS)^2 + 4p^2 a(L - a) = (1 - pS)^2 + 4p(1-p)a.
+\end{equation}
+Taking $\frac{1}{2}(\Tr M(a) \pm \sqrt{\mathrm{Disc}})$ yields~\eqref{eq:mu-pm}. Fixing $c_0 = a - 1 \in \{0,\dots,N-1\}$ leaves $(c_1,\dots,c_{d-1}) \in \mathbb{Z}_{\ge 0}^{d-1}$ summing to $N - a$, giving $m_{\mathrm{int}}(a) = \binom{N - a + d - 2}{d - 2}$ blocks.
+
+Part (c) follows directly from Lemma~\ref{lem:matrix-elements} and parts (a) and (b). At $p = 0$, $T_0 = T_G$ is diagonal with entry $n_0 + 1$ on $\ket{\mathbf{n};N}\ket{k}$; for each $j = n_0 \in \{0,\dots,N\}$, there are $\binom{N-j+d-2}{d-2}$ symmetric basis states $\ket{\mathbf{n};N}$ and $d$ output labels $k$, giving~\eqref{eq:spec-p0}. At $p = 1$, $T_1 = T_F$ equals $1$ on all boundary blocks and equals $\id_{\cV_{\mathbf{c}}} + \ketbra{v(\mathbf{c})}{v(\mathbf{c})}$ on each of the $\binom{N+d-2}{d-1}$ interior blocks $\cV_{\mathbf{c}}$, each contributing one eigenvalue $1 + \|v(\mathbf{c})\|^2 = 1 + L = S$ and $d - 1$ eigenvalues equal to $1$, giving~\eqref{eq:spec-p1}.
 \end{proof}
 
 \begin{remark}[Rational Similarity Form for Zero-Float Verification]
 \label{rem:rational-sim}
-In the unnormalized occupation basis $\ket{\tilde{\mathbf{n}};N}\ket{k} := \sqrt{N!/\prod_i n_i!}\,\ket{\mathbf{n};N}\ket{k}$, the matrix of $T_F$ has exact integer entries $(T_F)_{(\mathbf{n},k),(\mathbf{n}',j)} = (c_k + 1 + \delta_{kj})\,\mathbf{1}_{\mathbf{n}-\mathbf{e}_k = \mathbf{n}'-\mathbf{e}_j} \in \mathbb{Z}_{\ge 0}$ and $T_G$ is the exact integer diagonal matrix $\mathrm{diag}(n_0+1)$. Thus $T_p$ is similar over $\mathbb{R}$ to an exact rational matrix for every $p \in \mathbb{Q}$, allowing our Layer~1 script \texttt{verify/verify\_zero\_float.py} to verify the full-space characteristic polynomial $\det(\lambda \id - T_p) \in \mathbb{Q}[\lambda]$ with zero floating-point operations.
+Define the diagonal rescaling $S_{\mathrm{diag}}\ket{\mathbf{n};N}\ket{k} := \sqrt{N!/\prod_i n_i!}\,\ket{\mathbf{n};N}\ket{k}$. In the corresponding nonorthonormal basis $\ket{\tilde{\mathbf{n}};N}\ket{k} := S_{\mathrm{diag}}\ket{\mathbf{n};N}\ket{k}$, the coordinate matrix $S_{\mathrm{diag}}^{-1} T_F S_{\mathrm{diag}}$ has exact nonnegative integer entries $(c_k + 1 + \delta_{kj})\,\mathbf{1}_{\mathbf{n}-\mathbf{e}_k = \mathbf{n}'-\mathbf{e}_j} \in \mathbb{Z}_{\ge 0}$ and $S_{\mathrm{diag}}^{-1} T_G S_{\mathrm{diag}} = T_G$ is the exact integer diagonal matrix $\mathrm{diag}(n_0+1)$. Thus $T_p$ is similar over $\mathbb{R}$ to an exact rational matrix for every $p \in \mathbb{Q}$, allowing our Layer~1 script \texttt{verify/verify\_zero\_float.py} to verify the full-space characteristic polynomial $\det(\lambda \id - T_p) \in \mathbb{Q}[\lambda]$ with zero floating-point operations across both interior and endpoint weights $p \in [0,1] \cap \mathbb{Q}$.
 \end{remark}
 
 \section{Strict Spectral Gap, Crossover Law, and Quantitative Stability}
 \label{sec:gap}
 
-Theorem~\ref{thm:spectrum} immediately resolves the maximum eigenvalue problem for all $N \ge 1$, $d \ge 2$, and $p \in [0,1]$, and also identifies the exact second-largest eigenvalue and spectral gap.
+Theorem~\ref{thm:spectrum} immediately determines the exact maximum eigenvalue, the exact second-largest eigenvalue, and the spectral gap of $T_p$ across all parameters.
 
 \begin{theorem}[Maximum Eigenvalue, Exact Spectral Gap Crossover, and Quantitative Stability]
 \label{thm:gap}
-Let $N \ge 1$ and $d \ge 2$.
+Let $N \ge 1$, $d \ge 2$, and $S = N + d$.
 \begin{enumerate}
-\item[(a)] \textbf{Maximum eigenvalue and unique top eigenvector:} For all $p \in [0,1]$, the largest eigenvalue of $T_p = (N+1)D(N+1,d)R_p^{(d)}$ is
+\item[(a)] \textbf{Maximum eigenvalue and top eigenspace:} For all $p \in [0,1]$, the largest eigenvalue of $T_p = (N+1)D(N+1,d)R_p^{(d)}$ is
 \begin{equation}
 \label{eq:mu-max}
-\mu_{\max}(N,d,p) = \mu_+(N; N,d,p) = (1-p)N + \frac{1 + p(N+d) + \sqrt{\big(1 - p(N+d)\big)^2 + 4p(1-p)N}}{2},
+\mu_{\max}(N,d,p) = \mu_+(N; N,d,p) = (1-p)N + \frac{1 + pS + \sqrt{(1 - pS)^2 + 4p(1-p)N}}{2}.
 \end{equation}
-attained on the unique interior block $\mathbf{c}^* = (N-1, 0, \dots, 0)$ (where $a = N$ and $m_{\mathrm{int}}(N) = \binom{d-2}{d-2} = 1$). For every $p \in (0,1)$, $\mu_{\max}(N,d,p)$ is strictly simple, with unique unit eigenvector (up to phase)
+For every $p \in (0,1)$, $\mu_{\max}(N,d,p)$ is strictly simple and attained uniquely on the single interior block $\mathbf{c}^* = (N-1, 0, \dots, 0)$ ($a = N$, $m_{\mathrm{int}}(N) = 1$), with unique unit eigenvector (up to phase)
 \begin{equation}
 \label{eq:opt-vec}
-\ket{\hat{\chi}^*(p)} = \alpha(p)\ket{0}^{\otimes(N+1)} + \frac{\beta(p)}{\sqrt{d-1}}\sum_{j=1}^{d-1}\ket{N_0 = N-1, N_j = 1; N}\ket{j},
+\ket{v_*(p)} = \alpha(p)\ket{0}^{\otimes(N+1)} + \frac{\beta(p)}{\sqrt{d-1}}\sum_{j=1}^{d-1}\ket{N_0 = N-1, N_j = 1; N}\ket{j},
 \end{equation}
-where $\alpha(p), \beta(p) > 0$, $\alpha(p)^2 + \beta(p)^2 = 1$, form the unit top eigenvector of $M(N)$.
+where $\alpha(p), \beta(p) > 0$, $\alpha(p)^2 + \beta(p)^2 = 1$, form the unique positive unit top eigenvector of $M(N)$. At the endpoints $p \in \{0,1\}$, $\mu_{\max}(N,d,p)$ has multiplicity: $d$ at $p = 0$ ($\mu_{\max} = N + 1$); $1$ (simple) at $p = 1$ when $N = 1$ ($\mu_{\max} = d + 1$); and $\binom{N+d-2}{d-1} > 1$ at $p = 1$ when $N \ge 2$ ($\mu_{\max} = S$, attained on every interior block).
 \item[(b)] \textbf{Exact second-largest eigenvalue and crossover at $p_* = 2/(2N+d)$:} For every $p \in (0,1)$, the second-largest eigenvalue $\mu_{(2)}(N,d,p)$ of $T_p$ is strictly smaller than $\mu_{\max}(N,d,p)$ and equals:
 \begin{itemize}
 \item for $N = 1$ and all $d \ge 2$: $\mu_{(2)}(1,d,p) = 2 - p$ (multiplicity $d - 1$, from the boundary blocks $r \neq 0, n_0 = 1$);
@@ -321,12 +364,12 @@ p_*(N,d) := \frac{2}{2N + d} \in (0, 1).
 For $p \in (0, p_*)$ the multiplicity of $\mu_{(2)}$ is $d-1$ (boundary branch); for $p \in (p_*, 1)$ its multiplicity is $d-1$ (interior $a = N-1$ branch); at $p = p_*$ both branches coincide with total multiplicity $2(d-1)$.
 \end{itemize}
 Hence the spectral gap $\Delta(N,d,p) := \mu_{\max}(N,d,p) - \mu_{(2)}(N,d,p) > 0$ holds for every $N \ge 1$, $d \ge 2$, and $p \in (0,1)$.
-\item[(c)] \textbf{Quantitative stability (robust uniqueness):} Let $p \in (0,1)$, and let $\chi \ge 0$ with $\Tr[\chi] = D(N,d)$ be any covariant generator achieving weighted fidelity within $\varepsilon \ge 0$ of the optimum, i.e., $p F(\chi) + (1-p) G(\chi) \ge \frac{\mu_{\max}(N,d,p)}{N+d} - \varepsilon$. Then the normalized Choi state $\hat{\chi} := \chi / D(N,d)$ satisfies
+\item[(c)] \textbf{Sharp quantitative stability for the normalized covariant generator:} Let $p \in (0,1)$, and let $\rho = \chi / D(N,d)$ ($\rho \ge 0$, $\Tr[\rho] = 1$) be any normalized covariant generator achieving weighted fidelity within $\varepsilon \ge 0$ of the optimum, i.e., $p F(\rho) + (1-p) G(\rho) \ge \frac{\mu_{\max}(N,d,p)}{S} - \varepsilon$. Then
 \begin{equation}
 \label{eq:stability}
-1 - \bra{\hat{\chi}^*(p)} \hat{\chi} \ket{\hat{\chi}^*(p)} \le \frac{(N+d)\,\varepsilon}{\Delta(N,d,p)},
+1 - \bra{v_*(p)} \rho \ket{v_*(p)} \le \min\!\left\{1,\; \frac{S\,\varepsilon}{\Delta(N,d,p)}\right\}.
 \end{equation}
-and equality is attained by any mixture $(1-\eta)\ketbra{\hat{\chi}^*(p)}{\hat{\chi}^*(p)} + \eta \ketbra{v_2}{v_2}$ with $T_p \ket{v_2} = \mu_{(2)}\ket{v_2}$.
+Moreover, the constant $S/\Delta(N,d,p)$ is sharp: for any $\eta \in [0,1]$ and any unit vector $\ket{v_2}$ with $T_p\ket{v_2} = \mu_{(2)}\ket{v_2}$, the state $\rho_\eta := (1-\eta)\ketbra{v_*(p)}{v_*(p)} + \eta \ketbra{v_2}{v_2}$ (and more generally any density operator supported on the direct sum of the top and second eigenspaces with $1 - \bra{v_*(p)}\rho\ket{v_*(p)} = \eta$) has exact weighted-fidelity shortfall $\varepsilon = \eta\Delta(N,d,p)/S$ and achieves equality in~\eqref{eq:stability} at this shortfall.
 \end{enumerate}
 \end{theorem}
 
@@ -337,92 +380,103 @@ Let $p \in (0,1)$. We compare all eigenvalues listed in Theorem~\ref{thm:spectru
 \item Among degenerate interior eigenvalues $p + (1-p)a$ ($1 \le a \le N$, present when $d \ge 3$), the maximum is $p + (1-p)N < (1-p)N + 1 = \mu_{\mathrm{1D}}^{\max}$.
 \item Among the smaller $2 \times 2$ eigenvalues $\mu_-(a)$ ($1 \le a \le N$), note that for every $a \ge 1$,
 \begin{equation}
-\sqrt{\big(1 - p(N+d)\big)^2 + 4p(1-p)a} > \big|1 - p(N+d)\big| \ge p(N+d) - 1,
+\sqrt{(1 - pS)^2 + 4p(1-p)a} > |1 - pS| \ge pS - 1,
 \end{equation}
-whence $1 + p(N+d) - \sqrt{\dots} < 2$ and therefore $\mu_-(a) < (1-p)a + 1 \le (1-p)N + 1 = \mu_{\mathrm{1D}}^{\max}$.
-\item Among the larger $2 \times 2$ eigenvalues $\mu_+(a)$ ($1 \le a \le N$), both the linear term $(1-p)a$ and the radicand $(1 - p(N+d))^2 + 4p(1-p)a$ are strictly increasing in $a$ for $p \in (0,1)$ (\texttt{mu\_plus\_strict\_mono} in Lean~4.36.0). Thus $\mu_+(1) < \cdots < \mu_+(N-1) < \mu_+(N)$.
-\item Finally, comparing $\mu_+(N)$ against $\mu_{\mathrm{1D}}^{\max} = (1-p)N + 1$:
+whence $1 + pS - \sqrt{\dots} < 2$ and therefore $\mu_-(a) < (1-p)a + 1 \le (1-p)N + 1 = \mu_{\mathrm{1D}}^{\max}$.
+\item Among the larger $2 \times 2$ eigenvalues $\mu_+(a)$ ($1 \le a \le N$), both the linear term $(1-p)a$ and the radicand $(1 - pS)^2 + 4p(1-p)a$ are strictly increasing in $a$ for $p \in (0,1)$ (integer monotonicity verified in Lean~4.36.0 as \texttt{mu\_plus\_strict\_mono}). Thus $\mu_+(1) < \cdots < \mu_+(N-1) < \mu_+(N)$ (vacuously true when $N = 1$).
+\item Comparing $\mu_+(N)$ against $\mu_{\mathrm{1D}}^{\max} = (1-p)N + 1$:
 \begin{equation}
-\mu_+(N) - \mu_{\mathrm{1D}}^{\max} = \frac{\sqrt{\big(1 - p(N+d)\big)^2 + 4p(1-p)N} - \big(1 - p(N+d)\big)}{2} > 0,
+\mu_+(N) - \mu_{\mathrm{1D}}^{\max} = \frac{\sqrt{(1 - pS)^2 + 4p(1-p)N} - (1 - pS)}{2} > 0,
 \end{equation}
-because $4p(1-p)N > 0$ (\texttt{top\_block\_strict\_gt\_1d} in Lean~4.36.0).
+because $4p(1-p)N > 0$ (backed in Lean~4.36.0 by \texttt{top\_block\_strict\_gt\_1d}).
 \end{itemize}
-This proves that $\mu_+(N)$ is strictly the largest eigenvalue for all $p \in (0,1)$ (and by continuity also at $p \in \{0,1\}$), with unique block $\mathbf{c}^* = (N-1,0,\dots,0)$ (multiplicity $1$). Because $M_{12}(N) = p\sqrt{N(d-1)} > 0$, Perron-Frobenius positivity guarantees $\alpha(p), \beta(p) > 0$, and on $\mathbf{c}^*$, $\ket{e_0(\mathbf{c}^*)} = \ket{0}^{\otimes(N+1)}$ while $\ket{u_\perp(\mathbf{c}^*)} = (d-1)^{-1/2}\sum_{j=1}^{d-1}\ket{N_0=N-1,N_j=1;N}\ket{j}$, yielding~\eqref{eq:opt-vec} and proving~(a).
+This proves that for every $p \in (0,1)$, $\mu_+(N)$ is strictly the largest eigenvalue, supported uniquely on $\mathbf{c}^* = (N-1,0,\dots,0)$ (multiplicity $1$). Because $M_{12}(N) = p\sqrt{N(d-1)} > 0$, Perron-Frobenius positivity guarantees $\alpha(p), \beta(p) > 0$, and on $\mathbf{c}^*$, $\ket{e_0(\mathbf{c}^*)} = \ket{0}^{\otimes(N+1)}$ while $\ket{u_\perp(\mathbf{c}^*)} = (d-1)^{-1/2}\sum_{j=1}^{d-1}\ket{N_0=N-1,N_j=1;N}\ket{j}$, yielding~\eqref{eq:opt-vec}. At $p = 0$ and $p = 1$, maximality of $\mu_+(N; N,d,p)$ follows by continuity, while the exact endpoint multiplicities follow directly from~\eqref{eq:spec-p0} and~\eqref{eq:spec-p1} (in particular, $\binom{N+d-2}{d-1} = 1$ for $N=1$ and $\binom{N+d-2}{d-1} > 1$ for $N \ge 2$). This proves~(a).
 
-For part~(b), the inequalities above show that every eigenvalue other than $\mu_+(N)$ is bounded above by $\mu_{\mathrm{1D}}^{\max}$ (when $N=1$) or by $\max(\mu_{\mathrm{1D}}^{\max}, \mu_+(N-1))$ (when $N \ge 2$). For $N \ge 2$, the inequality $\mu_+(N-1) \ge (1-p)N + 1$ is equivalent to
+For part~(b), the strict inequalities above show that every eigenvalue other than $\mu_+(N)$ is bounded above by $\mu_{\mathrm{1D}}^{\max} = 2 - p$ when $N=1$, and by $\max(\mu_{\mathrm{1D}}^{\max}, \mu_+(N-1))$ when $N \ge 2$. For $N \ge 2$, the inequality $\mu_+(N-1) \ge (1-p)N + 1$ is equivalent to
 \begin{equation}
 \label{eq:cross-ineq}
-\sqrt{\big(1 - p(N+d)\big)^2 + 4p(1-p)(N-1)} \ge 3 - p(N + d + 2).
+\sqrt{(1 - pS)^2 + 4p(1-p)(N-1)} \ge 3 - p(S + 2).
 \end{equation}
-Subtracting the squares of both sides yields the exact factorization (\texttt{crossover\_factorization} in Lean~4.36.0):
+Subtracting the squares of both sides yields the exact factorization (backed in Lean~4.36.0 by \texttt{crossover\_factorization}):
 \begin{equation}
 \label{eq:cross-factor}
-\big(1 - p(N+d)\big)^2 + 4p(1-p)(N-1) - \big(3 - p(N+d+2)\big)^2 = 4(1-p)\big((2N+d)p - 2\big).
+(1 - pS)^2 + 4p(1-p)(N-1) - \big(3 - p(S + 2)\big)^2 = 4(1-p)\big((2N+d)p - 2\big).
 \end{equation}
 For $p \in (0, p_*]$ with $p_* = 2/(2N+d)$, the right-hand side of~\eqref{eq:cross-ineq} is strictly positive because
 \begin{equation}
-3 - p(N+d+2) \ge 3 - \frac{2(N+d+2)}{2N+d} = \frac{4N + d - 4}{2N + d} > 0 \qquad (N \ge 2,\ d \ge 2),
+3 - p(S + 2) \ge 3 - \frac{2(N+d+2)}{2N+d} = \frac{4N + d - 4}{2N + d} > 0 \qquad (N \ge 2,\ d \ge 2),
 \end{equation}
-so by~\eqref{eq:cross-factor}, $\mu_+(N-1) < \mu_{\mathrm{1D}}^{\max}$ on $(0, p_*)$ and $\mu_+(N-1) = \mu_{\mathrm{1D}}^{\max}$ at $p = p_*$. For $p \in (p_*, 1)$, either $3 - p(N+d+2) \le 0$ (in which case~\eqref{eq:cross-ineq} holds strictly since the left-hand side is strictly positive) or $3 - p(N+d+2) > 0$ (in which case~\eqref{eq:cross-factor} is strictly positive). Thus $\mu_+(N-1) > \mu_{\mathrm{1D}}^{\max}$ on $(p_*, 1)$ (\texttt{crossover\_regime\_below}, \texttt{crossover\_exact\_at\_pstar}, and \texttt{crossover\_regime\_above} in Lean~4.36.0). The multiplicity of $\mu_+(N-1)$ is $m_{\mathrm{int}}(N-1) = \binom{1 + d - 2}{d - 2} = d - 1$, proving~(b).
+so by~\eqref{eq:cross-factor}, $\mu_+(N-1) < \mu_{\mathrm{1D}}^{\max}$ on $(0, p_*)$ and $\mu_+(N-1) = \mu_{\mathrm{1D}}^{\max}$ at $p = p_*$. For $p \in (p_*, 1)$, either $3 - p(S+2) \le 0$ (in which case~\eqref{eq:cross-ineq} holds strictly since the left-hand side is strictly positive) or $3 - p(S+2) > 0$ (in which case~\eqref{eq:cross-factor} is strictly positive). Thus $\mu_+(N-1) > \mu_{\mathrm{1D}}^{\max}$ on $(p_*, 1)$ (integer inequalities verified in Lean~4.36.0 as \texttt{crossover\_regime\_below}, \texttt{crossover\_exact\_at\_pstar}, and \texttt{crossover\_regime\_above}). The multiplicity of $\mu_+(N-1)$ is $m_{\mathrm{int}}(N-1) = \binom{d-1}{d-2} = d - 1$, orthogonal to the $(d-1)$-dimensional boundary eigenspace, so their total multiplicity at $p = p_*$ is $2(d-1)$. This proves~(b).
 
-For part~(c), expand $T_p = \mu_{\max}\ketbra{\hat{\chi}^*(p)}{\hat{\chi}^*(p)} + \sum_{r \ge 2} \mu_r \ketbra{v_r}{v_r}$ in an orthonormal eigenbasis with $\mu_r \le \mu_{(2)}$ for all $r \ge 2$. Setting $w_0 := \bra{\hat{\chi}^*(p)}\hat{\chi}\ket{\hat{\chi}^*(p)} \in [0,1]$ and $w_r := \bra{v_r}\hat{\chi}\ket{v_r} \ge 0$ (with $w_0 + \sum_{r \ge 2} w_r = \Tr[\hat{\chi}] = 1$), we obtain (\texttt{spectral\_stability\_gap\_bound} in Lean~4.36.0)
+For part~(c), let $P_* := \ketbra{v_*(p)}{v_*(p)}$. The spectral decomposition of $T_p$ gives the exact operator inequality $\mu_{\max}\id - T_p \ge \Delta(N,d,p)(\id - P_*)$. Taking the trace against any density operator $\rho \ge 0$, $\Tr[\rho] = 1$ (valid for mixed generators including those with arbitrary off-diagonal coherences in the eigenbasis; discrete weighted-average form backed in Lean~4.36.0 by \texttt{spectral\_stability\_gap\_bound}) yields
 \begin{equation}
-\Tr[\hat{\chi} T_p] = w_0 \mu_{\max} + \sum_{r \ge 2} w_r \mu_r \le w_0 \mu_{\max} + (1 - w_0)\mu_{(2)} = \mu_{\max} - (1 - w_0)\Delta(N,d,p).
+S\varepsilon \ge \mu_{\max} - \Tr[\rho T_p] \ge \Delta(N,d,p)\big(1 - \bra{v_*(p)}\rho\ket{v_*(p)}\big).
 \end{equation}
-By~\eqref{eq:FG-rescaled}, $(N+d)\varepsilon \ge \mu_{\max} - \Tr[\hat{\chi} T_p] \ge (1 - w_0)\Delta(N,d,p)$, which rearranges to~\eqref{eq:stability}. Equality when $\hat{\chi} = (1-\eta)\ketbra{\hat{\chi}^*}{\hat{\chi}^*} + \eta\ketbra{v_2}{v_2}$ is immediate.
+Together with $1 - \bra{v_*(p)}\rho\ket{v_*(p)} \le 1$, this gives~\eqref{eq:stability}. For any $\rho$ supported on the direct sum of the top and second eigenspaces with $1 - \bra{v_*(p)}\rho\ket{v_*(p)} = \eta \in [0,1]$, we have $\Tr[\rho T_p] = (1-\eta)\mu_{\max} + \eta\mu_{(2)} = \mu_{\max} - \eta\Delta(N,d,p)$, so its exact shortfall is $\varepsilon = \eta\Delta(N,d,p)/S$ and $S\varepsilon/\Delta(N,d,p) = \eta$, attaining equality in~\eqref{eq:stability}.
 \end{proof}
 
-At the extreme weights $p = 0$ and $p = 1$, $\mu_{\max}$ becomes degenerate: at $p = 0$, $\mu_+(N) = \mu_{\mathrm{1D}}^{\max} = N+1$ has multiplicity $d$ (corresponding to all instruments achieving optimal $N$-copy estimation $G = (N+1)/(N+d)$ with arbitrary output state); at $p = 1$, $\mu_+(a) = N+d$ for every $a \in \{1,\dots,N\}$ with total multiplicity $\binom{N+d-2}{d-1}$ (corresponding to all instruments leaving one copy untouched, $F = 1$). On the Pareto frontier, maximizing $F$ at $G = (N+1)/(N+d)$ uniquely selects $\alpha = 1, \beta = 0$ in~\eqref{eq:opt-vec} ($F = (N+1)/(N+d)$), while maximizing $G$ at $F = 1$ uniquely selects $\alpha = \sqrt{N/(N+d-1)}, \beta = \sqrt{(d-1)/(N+d-1)}$ in~\eqref{eq:opt-vec} ($G = N/(N+d-1)$).
+\paragraph{Uniqueness scope and endpoint Pareto uniqueness.}
+Theorem~\ref{thm:gap}(c) establishes robust uniqueness of the \emph{normalized covariant generator} $\rho = \chi / D(N,d)$ (for the fixed reference estimate $\ket{0}$ and covariant representation of Proposition~\ref{prop:covariant}). Distinct physical instruments can of course share the same covariant average $\chi$, for example by splitting outcomes or attaching redundant classical labels.
 
-\section{Proof of the Mi\v{s}ta-Fiur\'{a}\v{s}ek Conjecture and Complete Achievable Region}
+Even though $T_0 = T_G$ is always $d$-fold degenerate at its maximum and $T_1 = T_F$ is $\binom{N+d-2}{d-1}$-fold degenerate at its maximum whenever $N \ge 2$, the two Pareto endpoint optimizers are also \emph{unique} among all normalized covariant generators $\rho$ (for every $N \ge 1$ and $d \ge 2$):
+\begin{itemize}
+\item \textbf{Right Pareto endpoint ($G = G_{\max} = (N+1)/S$, maximize $F$):} Attaining $\Tr[\rho T_G] = N + 1$ forces $\rho$ to be supported on the top eigenspace of $T_G$, namely $\mathcal{E}_G^{\max} := \ket{0}^{\otimes N} \otimes \mathbb{C}^d$ (dimension $d$). By Lemma~\ref{lem:matrix-elements}, the compression of $T_F$ to $\mathcal{E}_G^{\max}$ is $\id_d + N\ketbra{0}{0}$ (acting as $N+1$ on $\ket{0}^{\otimes(N+1)}$ and as $1$ on $\ket{0}^{\otimes N}\ket{j}$ for $1 \le j \le d-1$). Its unique top eigenvector is $\ket{0}^{\otimes(N+1)}$, corresponding to $\alpha = 1, \beta = 0$ in~\eqref{eq:opt-vec}, uniquely attaining $F = (N+1)/S$.
+\item \textbf{Left Pareto endpoint ($F = 1$, maximize $G$):} Attaining $\Tr[\rho T_F] = S$ forces $\rho$ to be supported on the top eigenspace of $T_F$, namely $\mathcal{E}_F^{\max} := \mathrm{span}\{L^{-1/2}\ket{v(\mathbf{c})} : \mathbf{c} \in \mathcal{C}_{\mathrm{int}}(N,d)\}$ (dimension $\binom{N+d-2}{d-1}$). Because distinct weights $\mathbf{c}$ lie in orthogonal $T_G$-invariant blocks $\cV_{\mathbf{c}}$, the compression of $T_G$ to $\mathcal{E}_F^{\max}$ is diagonal in the orthonormal basis $\{L^{-1/2}\ket{v(\mathbf{c})}\}$, with exact eigenvalues
+\begin{equation}
+\frac{1}{L}\bra{v(\mathbf{c})}T_G\ket{v(\mathbf{c})} = a + \frac{a}{L} = \frac{aS}{L} \qquad \big(a = c_0 + 1 \in \{1,\dots,N\}\big).
+\end{equation}
+The maximum occurs strictly and uniquely at $a = N$, which corresponds to the single block $\mathbf{c}^* = (N-1,0,\dots,0)$ ($m_{\mathrm{int}}(N) = 1$). Hence $\rho$ is uniquely $\ketbra{v(\mathbf{c}^*)}{v(\mathbf{c}^*)}/L$, corresponding to $\alpha = \sqrt{N/L}, \beta = \sqrt{(d-1)/L}$ in~\eqref{eq:opt-vec}, uniquely attaining $G = N/L$.
+\end{itemize}
+
+\section{Complete Two-Dimensional Achievable Region and Asymptotic Scaling Laws}
 \label{sec:region}
 
-Because $T_G$ and $T_F$ are simultaneously block-diagonal with respect to $\bigoplus_{\mathbf{c} \in \mathcal{C}(N,d)} \cV_{\mathbf{c}}$, Proposition~\ref{prop:covariant} implies that $\cR(N,d)$ is the convex hull of the joint numerical ranges of the individual blocks. This yields both a direct geometric proof of the Mi\v{s}ta-Fiur\'{a}\v{s}ek conjecture and the complete closed-form description of $\cR(N,d)$.
+Because $T_G$ and $T_F$ are simultaneously block-diagonal with respect to $\bigoplus_{\mathbf{c} \in \mathcal{C}(N,d)} \cV_{\mathbf{c}}$, Proposition~\ref{prop:covariant} implies that $\cR(N,d)$ is the convex hull of the joint numerical ranges of the individual blocks. This determines the entire achievable region $\cR(N,d)$ in closed form and yields an independent geometric derivation of the Mi\v{s}ta-Fiur\'{a}\v{s}ek Pareto frontier~\eqref{eq:mf-conj}.
 
-\begin{theorem}[Resolution of the Mi\v{s}ta-Fiur\'{a}\v{s}ek Conjecture and Full Achievable Region $\cR(N,d)$]
+\begin{theorem}[Complete Two-Dimensional Achievable Fidelity Region $\cR(N,d)$]
 \label{thm:region}
-For every $N \ge 1$ and $d \ge 2$, the achievable fidelity region $\cR(N,d)$ over all quantum instruments (with pure or mixed guesses) is the compact convex set
+For every $N \ge 1$ and $d \ge 2$ (with $S = N+d$ and $L = N+d-1$), the achievable fidelity region $\cR(N,d)$ over all quantum instruments (with pure or mixed guesses) is the compact convex set
 \begin{equation}
 \label{eq:R-exact}
-\cR(N,d) = \left\{ (G, F) \in \mathbb{R}^2 : \frac{1}{N+d} \le G \le \frac{N+1}{N+d},\quad \frac{1}{N+d} \le F \le F_{\max}(G) \right\},
+\cR(N,d) = \left\{ (G, F) \in \mathbb{R}^2 : \frac{1}{S} \le G \le \frac{N+1}{S},\quad \frac{1}{S} \le F \le F_{\max}(G) \right\},
 \end{equation}
-where the exact upper boundary $F_{\max} : \left[\frac{1}{N+d},\, \frac{N+1}{N+d}\right] \to \left[\frac{1}{N+d},\, 1\right]$ is given piecewise by:
+where the exact upper boundary $F_{\max} : \left[\frac{1}{S},\, \frac{N+1}{S}\right] \to \left[\frac{1}{S},\, 1\right]$ is given piecewise by:
 \begin{enumerate}
-\item[(i)] \textbf{Anti-estimation arc} for $G \in \left[\frac{1}{N+d},\, \frac{1}{N+d-1}\right]$:
+\item[(i)] \textbf{Anti-estimation arc} for $G \in \left[\frac{1}{S},\, \frac{1}{L}\right]$:
 \begin{equation}
 \label{eq:anti-arc}
-\sqrt{F_{\max}(G) - \frac{1}{N+d}} = \sqrt{G - \frac{1}{N+d}} + \sqrt{(N+d-2)\left(\frac{2}{N+d} - G\right)}.
+\sqrt{F_{\max}(G) - \frac{1}{S}} = \sqrt{G - \frac{1}{S}} + \sqrt{(L - 1)\left(\frac{2}{S} - G\right)}.
 \end{equation}
-\item[(ii)] \textbf{Disturbance-free plateau} for $G \in \left[\frac{1}{N+d-1},\, \frac{N}{N+d-1}\right]$ (collapsing to the single point $G = 1/d$ when $N = 1$):
+\item[(ii)] \textbf{Disturbance-free plateau} for $G \in \left[\frac{1}{L},\, \frac{N}{L}\right]$ (collapsing to the single point $G = 1/d$ when $N = 1$):
 \begin{equation}
 \label{eq:plateau}
 F_{\max}(G) = 1.
 \end{equation}
-\item[(iii)] \textbf{Optimal Mi\v{s}ta-Fiur\'{a}\v{s}ek Pareto frontier} for $G \in \left[\frac{N}{N+d-1},\, \frac{N+1}{N+d}\right]$:
+\item[(iii)] \textbf{Optimal Mi\v{s}ta-Fiur\'{a}\v{s}ek Pareto frontier} for $G \in \left[\frac{N}{L},\, \frac{N+1}{S}\right]$:
 \begin{equation}
 \label{eq:mf-proved}
-\sqrt{F_{\max}(G) - \frac{1}{N+d}} = \sqrt{(d-1)\left(\frac{N+1}{N+d} - G\right)} + \sqrt{N\left(G - \frac{N}{N+d}\right)},
+\sqrt{F_{\max}(G) - \frac{1}{S}} = \sqrt{(d-1)\left(\frac{N+1}{S} - G\right)} + \sqrt{N\left(G - \frac{N}{S}\right)},
 \end{equation}
 equivalently
 \begin{align}
 \label{eq:mf-explicit}
-F_{\max}(G) &= \frac{1 + (d-1)(N+1) - N^2}{N+d} + (N - d + 1)G \nonumber\\
-&\quad + 2\sqrt{N(d-1)\left(\frac{N+1}{N+d} - G\right)\left(G - \frac{N}{N+d}\right)}.
+F_{\max}(G) &= \frac{1 + (d-1)(N+1) - N^2}{S} + (N - d + 1)G \nonumber\\
+&\quad + 2\sqrt{N(d-1)\left(\frac{N+1}{S} - G\right)\left(G - \frac{N}{S}\right)}.
 \end{align}
 \end{enumerate}
-In particular, the Mi\v{s}ta-Fiur\'{a}\v{s}ek conjecture~\eqref{eq:mf-conj} holds unconditionally for all $N \ge 1$ and $d \ge 2$, and every point on the strict Pareto frontier~\eqref{eq:mf-proved} is uniquely achieved (among covariant generators) by the coherent-superposition state~\eqref{eq:opt-vec} with $\alpha = \sqrt{(N+d)G - N}$ and $\beta = \sqrt{N+1 - (N+d)G}$.
+Every point on the Pareto frontier~\eqref{eq:mf-proved} (including both endpoints $G = N/L$ and $G = (N+1)/S$) is uniquely achieved, among normalized covariant generators $\rho = \chi/D(N,d)$, by the pure coherent-superposition state $\rho = \ketbra{v_*}{v_*}$ of~\eqref{eq:opt-vec} with $\alpha = \sqrt{SG - N}$ and $\beta = \sqrt{N+1 - SG}$.
 \end{theorem}
 
 \begin{proof}
-Work in scaled coordinates $(g, f) := (N+d)(G, F) = (\Tr[\hat{\chi} T_G], \Tr[\hat{\chi} T_F])$. By Proposition~\ref{prop:covariant} and the orthogonal block decomposition of Theorem~\ref{thm:spectrum}, for any density operator $\hat{\chi}$ on $\SymH{N}{d} \otimes \cH^{(d)}$,
+Work in scaled coordinates $(g, f) := S(G, F) = (\Tr[\rho T_G], \Tr[\rho T_F])$. By Proposition~\ref{prop:covariant} and the orthogonal block decomposition of Theorem~\ref{thm:spectrum}, for any density operator $\rho$ on $\SymH{N}{d} \otimes \cH^{(d)}$,
 \begin{equation}
-(g(\hat{\chi}), f(\hat{\chi})) = \sum_{\mathbf{c} \in \mathcal{C}(N,d)} w_{\mathbf{c}}\, \big(\Tr[\hat{\chi}_{\mathbf{c}} T_G|_{\cV_{\mathbf{c}}}],\, \Tr[\hat{\chi}_{\mathbf{c}} T_F|_{\cV_{\mathbf{c}}}]\big),
+(g(\rho), f(\rho)) = \sum_{\mathbf{c} \in \mathcal{C}(N,d)} w_{\mathbf{c}}\, \big(\Tr[\rho_{\mathbf{c}} T_G|_{\cV_{\mathbf{c}}}],\, \Tr[\rho_{\mathbf{c}} T_F|_{\cV_{\mathbf{c}}}]\big),
 \end{equation}
-where $w_{\mathbf{c}} := \Tr[\Pi_{\mathbf{c}} \hat{\chi} \Pi_{\mathbf{c}}] \ge 0$, $\sum_{\mathbf{c}} w_{\mathbf{c}} = 1$, and $\hat{\chi}_{\mathbf{c}} := w_{\mathbf{c}}^{-1} \Pi_{\mathbf{c}} \hat{\chi} \Pi_{\mathbf{c}}$ (when $w_{\mathbf{c}} > 0$). Thus $(N+d)\cR(N,d)$ is the convex hull of the joint numerical ranges of all blocks:
+where $w_{\mathbf{c}} := \Tr[\Pi_{\mathbf{c}} \rho \Pi_{\mathbf{c}}] \ge 0$, $\sum_{\mathbf{c}} w_{\mathbf{c}} = 1$, and $\rho_{\mathbf{c}} := w_{\mathbf{c}}^{-1} \Pi_{\mathbf{c}} \rho \Pi_{\mathbf{c}}$ (when $w_{\mathbf{c}} > 0$). Thus $S\cR(N,d)$ is the convex hull of the joint numerical ranges of all blocks:
 \begin{itemize}
-\item Each boundary $1$-dimensional block contributes a single point $(n_0 + 1, 1)$ with $n_0 \in \{0,\dots,N\}$; their convex hull is the horizontal floor segment $[1, N+1] \times \{1\}$.
+\item Each boundary $1$-dimensional block contributes a single point $(n_0 + 1, 1)$ with $n_0 \in \{0,\dots,N\}$; since $(1,1)$ (from $c_0 = -1$) and $(N+1,1)$ (from $r \neq 0, n_0 = N$) always exist for all $d \ge 2$, their convex hull is the horizontal floor segment $[1, N+1] \times \{1\}$.
 \item Each $(d-2)$-dimensional degenerate subspace inside an interior block $\cV_{\mathbf{c}}$ contributes the single point $(a, 1)$ ($a \in \{1,\dots,N\}$), which already lies on $[1, N+1] \times \{1\}$.
-\item Each $2 \times 2$ active block on $\mathrm{span}\{\ket{e_0(\mathbf{c})}, \ket{u_\perp(\mathbf{c})}\}$ ($a \in \{1,\dots,N\}$, $b = N+d-1-a$) has operators
+\item Each $2 \times 2$ active block on $\mathrm{span}\{\ket{e_0(\mathbf{c})}, \ket{u_\perp(\mathbf{c})}\}$ ($a \in \{1,\dots,N\}$, $b = L - a$) has operators
 \begin{equation}
 G_a = \begin{pmatrix} a+1 & 0 \\ 0 & a \end{pmatrix}, \qquad F_a = \begin{pmatrix} a+1 & \sqrt{ab} \\ \sqrt{ab} & b+1 \end{pmatrix}.
 \end{equation}
@@ -433,45 +487,45 @@ g = a + z \in [a, a+1], \qquad f = 1 + az + b(1-z) + 2\sqrt{ab\, z(1-z)}\cos\phi
 \end{equation}
 Varying $\phi$ shows that the joint numerical range $E_a$ of $(G_a, F_a)$ is the closed elliptical disk bounded between
 \begin{equation}
-f_{\pm}(g; a) = 1 + \Big(\sqrt{a(g - a)} \pm \sqrt{(N+d-1-a)(a + 1 - g)}\Big)^2, \qquad g \in [a, a+1].
+f_{\pm}(g; a) = 1 + \Big(\sqrt{a(g - a)} \pm \sqrt{b(a + 1 - g)}\Big)^2, \qquad g \in [a, a+1].
 \end{equation}
 \end{itemize}
-Every disk $E_a$ satisfies $1 \le f_-(g;a) \le f_+(g;a) \le 1 + (a + b) = N + d$ by Cauchy-Schwarz:
+Every disk $E_a$ satisfies $1 \le f_-(g;a) \le f_+(g;a) \le 1 + (a + b) = S$ by Cauchy-Schwarz:
 \begin{equation}
-\big(\sqrt{a(g-a)} + \sqrt{b(a+1-g)}\big)^2 \le (a + b)\big((g-a) + (a+1-g)\big) = N + d - 1,
+\big(\sqrt{a(g-a)} + \sqrt{b(a+1-g)}\big)^2 \le (a + b)\big((g-a) + (a+1-g)\big) = L,
 \end{equation}
-with equality $f_+ = N + d$ attained uniquely at $g_{\mathrm{top}}(a) := a + \frac{a}{N+d-1} = \frac{a(N+d)}{N+d-1}$ (where $G = \frac{a}{N+d-1}$), and $f_- = 1$ attained at $g_{\mathrm{bot}}(a) := a + \frac{b}{N+d-1}$.
+with peak contact $f_+ = S$ attained uniquely at $g_{\mathrm{top}}(a) := a + \frac{a}{L} = \frac{aS}{L}$ (where $G = \frac{a}{L}$), and floor contact $f_- = 1$ attained uniquely at $g_{\mathrm{bot}}(a) := a + \frac{b}{L}$.
 
-Now let $\mathcal{K} \subset \mathbb{R}^2$ denote the compact convex set defined by the right-hand side of~\eqref{eq:R-exact} scaled by $(N+d)$:
+Now let $\mathcal{K} \subset \mathbb{R}^2$ denote the compact convex set defined by the right-hand side of~\eqref{eq:R-exact} scaled by $S$:
 \begin{equation}
 \mathcal{K} = \Big\{ (g,f) : 1 \le g \le N+1,\ 1 \le f \le f_{\max}(g) \Big\},
 \end{equation}
-where $f_{\max}(g) = f_+(g; 1)$ on $[1, g_{\mathrm{top}}(1)]$, $f_{\max}(g) = N + d$ on $[g_{\mathrm{top}}(1), g_{\mathrm{top}}(N)]$, and $f_{\max}(g) = f_+(g; N)$ on $[g_{\mathrm{top}}(N), N+1]$. Note that $\mathcal{K}$ is convex because $f_+(g; a)$ is strictly concave on $(a, a+1)$: writing $z = g - a \in (0,1)$,
+where $f_{\max}(g) = f_+(g; 1)$ on $[1, g_{\mathrm{top}}(1)]$, $f_{\max}(g) = S$ on $[g_{\mathrm{top}}(1), g_{\mathrm{top}}(N)]$, and $f_{\max}(g) = f_+(g; N)$ on $[g_{\mathrm{top}}(N), N+1]$. Note that $\mathcal{K}$ is convex because $f_+(g; a)$ is strictly concave on $(a, a+1)$: writing $z = g - a \in (0,1)$,
 \begin{equation}
 \frac{d^2 f_+(g;a)}{dg^2} = -\frac{\sqrt{ab}}{2\big(z(1-z)\big)^{3/2}} < 0,
 \end{equation}
-and the left and right derivatives at $g_{\mathrm{top}}(1)$ and $g_{\mathrm{top}}(N)$ both equal $0$ (matching the horizontal plateau $f = N+d$).
+and the one-sided derivatives at $g_{\mathrm{top}}(1)$ and $g_{\mathrm{top}}(N)$ both equal $0$, matching the horizontal plateau $f = S$.
 
-We verify that every generator block lies inside $\mathcal{K}$:
+We verify that every block lies inside $\mathcal{K}$:
 \begin{itemize}
 \item For $N = 1$, there is only one interior block $a = 1 = N$, with $g_{\mathrm{top}}(1) = (d+1)/d$, so $E_1$ and the floor $[1, 2] \times \{1\}$ generate $\mathcal{K}$ directly.
-\item For $N \ge 2$ and $d \ge 2$, we have (\texttt{region\_separation\_bounds} in Lean~4.36.0)
+\item For $N \ge 2$ and $d \ge 2$, the integer inequalities \texttt{region\_separation\_bounds} in Lean~4.36.0 give
 \begin{equation}
-1 < g_{\mathrm{top}}(1) = 1 + \frac{1}{N+d-1} < 2 \le N < g_{\mathrm{top}}(N) = N + \frac{N}{N+d-1} < N + 1.
+1 < g_{\mathrm{top}}(1) = 1 + \frac{1}{L} < 2 \le N < g_{\mathrm{top}}(N) = N + \frac{N}{L} < N + 1.
 \end{equation}
-Hence for every intermediate block $a \in \{2, \dots, N-1\}$, its entire horizontal support $[a, a+1]$ satisfies $[a, a+1] \subset [2, N] \subset (g_{\mathrm{top}}(1), g_{\mathrm{top}}(N))$, where $f_{\max}(g) = N+d \ge f_+(g;a)$. Likewise, $E_1 \subset [1, 2] \times [1, N+d]$ never enters $(g_{\mathrm{top}}(N), N+1]$, and $E_N \subset [N, N+1] \times [1, N+d]$ never enters $[1, g_{\mathrm{top}}(1))$. Since $E_1$ and $E_N$ satisfy $1 \le f \le f_+(g;1)$ and $1 \le f \le f_+(g;N)$ on their respective supports, every block lies inside $\mathcal{K}$, so $(N+d)\cR(N,d) \subseteq \mathcal{K}$.
+Hence for every intermediate block $a \in \{2, \dots, N-1\}$, its horizontal support $[a, a+1]$ is strictly contained in $[2, N] \subset (g_{\mathrm{top}}(1), g_{\mathrm{top}}(N))$, where $f_{\max}(g) = S \ge f_+(g;a)$ (with $E_a$ touching the boundary of $\mathcal{K}$ only at its single peak $(g_{\mathrm{top}}(a), S)$ on the plateau and its single floor point $(g_{\mathrm{bot}}(a), 1)$). Likewise, $E_1 \subset [1, 2] \times [1, S]$ never enters $(g_{\mathrm{top}}(N), N+1]$, and $E_N \subset [N, N+1] \times [1, S]$ never enters $[1, g_{\mathrm{top}}(1))$. Since $E_1$ and $E_N$ satisfy $1 \le f \le f_+(g;1)$ and $1 \le f \le f_+(g;N)$ on their respective supports, every block lies in $\mathcal{K}$, so $S\cR(N,d) \subseteq \mathcal{K}$.
 \end{itemize}
-Conversely, every boundary point of $\mathcal{K}$ is attained: the floor $[1, N+1] \times \{1\}$ is the convex hull of the boundary blocks $(1,1)$ and $(N+1,1)$; the anti-estimation arc is attained by $E_1$ on $[1, g_{\mathrm{top}}(1)]$; the plateau $[g_{\mathrm{top}}(1), g_{\mathrm{top}}(N)] \times \{N+d\}$ is the convex hull of the peaks of $E_1$ and $E_N$; and the Pareto frontier is attained by $E_N$ on $[g_{\mathrm{top}}(N), N+1]$. Since $\cR(N,d)$ is convex, $\mathcal{K} \subseteq (N+d)\cR(N,d)$, proving~\eqref{eq:R-exact} through~\eqref{eq:mf-explicit}.
+Conversely, every boundary point of $\mathcal{K}$ is attained: the floor $[1, N+1] \times \{1\}$ is the convex hull of the boundary points $(1,1)$ and $(N+1,1)$; the anti-estimation arc is attained by $E_1$ on $[1, g_{\mathrm{top}}(1)]$; the plateau $[g_{\mathrm{top}}(1), g_{\mathrm{top}}(N)] \times \{S\}$ is the convex hull of the peaks of $E_1$ and $E_N$; and the Pareto frontier is attained by $E_N$ on $[g_{\mathrm{top}}(N), N+1]$. Since $\cR(N,d)$ is convex, $\mathcal{K} \subseteq S\cR(N,d)$, proving~\eqref{eq:R-exact} through~\eqref{eq:mf-explicit}.
 
-Finally, uniqueness of the covariant generator~\eqref{eq:opt-vec} along the strict interior of the Pareto frontier $G \in (N/(N+d-1), (N+1)/(N+d))$ follows from Theorem~\ref{thm:gap}(a): at each interior $G$, the slope $s := F'_{\max}(G) \in (-\infty, 0)$ defines a unique $p = 1/(1 - s) \in (0,1)$ such that the supporting line $p F + (1-p) G = \mu_{\max}(N,d,p)/(N+d)$ touches $\cR(N,d)$ uniquely at $(G, F_{\max}(G))$ (\texttt{top\_quadratic\_form\_identity} in Lean~4.36.0), and Theorem~\ref{thm:gap}(c) forces $\hat{\chi} = \ketbra{\hat{\chi}^*(p)}{\hat{\chi}^*(p)}$.
+Finally, uniqueness of the normalized covariant generator $\rho = \ketbra{v_*}{v_*}$ along the strict interior of the Pareto frontier $G \in (N/L, (N+1)/S)$ follows analytically from Theorem~\ref{thm:gap}(a) and~(c): by strict concavity of $F_{\max}$, at each interior $G$ the slope $s := F'_{\max}(G) \in (-\infty, 0)$ defines a unique weight $p = 1/(1 - s) \in (0,1)$ such that the supporting line $p F + (1-p) G = \mu_{\max}(N,d,p)/S$ touches $\cR(N,d)$ uniquely at $(G, F_{\max}(G))$ (the algebraic correspondence between the quadratic form on~\eqref{eq:opt-vec} and $M(N)$ is checked over $\mathbb{Z}$ in Lean~4.36.0 as \texttt{top\_quadratic\_form\_identity}), and Theorem~\ref{thm:gap}(c) forces $\rho = \ketbra{v_*(p)}{v_*(p)}$. Uniqueness at the two endpoints $G = N/L$ and $G = (N+1)/S$ was proved in Section~\ref{sec:gap} by eigenspace compression.
 \end{proof}
 
-Figure~\ref{fig:region} illustrates the exact geometric mechanism of Theorem~\ref{thm:region} for $(N,d)=(2,3)$ and $(3,4)$: every intermediate block ellipse $E_a$ ($2 \le a \le N-1$) lies strictly inside the disturbance-free strip $[g_{\mathrm{top}}(1), g_{\mathrm{top}}(N)]$, leaving only $E_1$, the plateau $F=1$, and the Mi\v{s}ta-Fiur\'{a}\v{s}ek frontier $E_N$ active on the upper boundary.
+Figure~\ref{fig:region} illustrates the geometric mechanism of Theorem~\ref{thm:region} for $(N,d)=(2,3)$ and $(3,4)$: every intermediate block ellipse $E_a$ ($2 \le a \le N-1$) has horizontal support strictly inside the disturbance-free plateau interval $(g_{\mathrm{top}}(1), g_{\mathrm{top}}(N))$ and adds no points outside the convex hull (touching only the top plateau $F=1$ and bottom floor $F=1/S$), leaving only $E_1$, the plateau $F=1$, and the Mi\v{s}ta-Fiur\'{a}\v{s}ek frontier $E_N$ active on the upper boundary.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.96\textwidth]{../figures/fig1_tradeoff_region.pdf}
-\caption{Complete two-dimensional achievable fidelity region $\cR(N,d)$ for (a) $N=2, d=3$ and (b) $N=3, d=4$, computed at $60$-digit precision via \texttt{mpmath}. The upper boundary consists of the anti-estimation arc of $E_1$ (orange), the disturbance-free plateau $F_{\max}=1$ (blue), and the optimal Mi\v{s}ta-Fiur\'{a}\v{s}ek Pareto frontier of $E_N$ (dark green), strictly dominating the incoherent mixture chord (red dashed). Every intermediate interior block $E_a$ ($2 \le a \le N-1$) lies strictly inside the convex hull.}
+\caption{Complete two-dimensional achievable fidelity region $\cR(N,d)$ for (a) $N=2, d=3$ and (b) $N=3, d=4$, computed at $60$-digit precision via \texttt{mpmath}. The upper boundary consists of the anti-estimation arc of $E_1$ (orange), the disturbance-free plateau $F_{\max}=1$ (blue), and the optimal Mi\v{s}ta-Fiur\'{a}\v{s}ek Pareto frontier of $E_N$ (dark green), which strictly dominates the incoherent mixture chord (red dashed) on the open Pareto interval $G \in (G_{\min}, G_{\max})$. Every intermediate interior block $E_a$ ($2 \le a \le N-1$) has horizontal support strictly inside the plateau interval and never enlarges the convex hull (touching only the plateau $F=1$ and floor $F=1/S$).}
 \label{fig:region}
 \end{figure}
 
@@ -480,84 +534,91 @@ Figure~\ref{fig:gap} displays the leading eigenvalues of $T_p$ for $(N,d)=(3,3)$
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.96\textwidth]{../figures/fig2_spectral_gap.pdf}
-\caption{(a) Leading scaled eigenvalues of $T_p$ for $N=3, d=3$, showing the unique maximum $\mu_+(3)$ strictly above both the boundary branch $(1-p)N+1$ and the next interior branch $\mu_+(2)$, which cross at $p_*(3,3) = 2/9$. (b) Exact spectral gap $\Delta(N,d,p) = \mu_+(N) - \mu_{(2)}$ across $p \in [0,1]$ for four $(N,d)$ pairs, with dots marking the crossover points $p_* = 2/(2N+d)$.}
+\caption{(a) Leading scaled eigenvalues of $T_p$ for $N=3, d=3$: for every $p \in (0,1)$, the unique maximum $\mu_+(3)$ lies strictly above both the boundary branch $(1-p)N+1$ and the next interior branch $\mu_+(2)$, which cross at $p_*(3,3) = 2/9$ (at the endpoints $p=0$ and $p=1$, $\mu_+(3)$ meets the boundary and interior branches respectively, with multiplicities given in Theorem~\ref{thm:gap}(a)). (b) Exact spectral gap $\Delta(N,d,p) = \mu_+(N) - \mu_{(2)}$ across $p \in (0,1)$ (with continuous limits at $p \in \{0,1\}$) for four $(N,d)$ pairs, with dots marking the crossover points $p_* = 2/(2N+d)$.}
 \label{fig:gap}
 \end{figure}
 
-We now extract exact finite-size and asymptotic scaling laws for the minimum disturbance $1 - F_{\max}(G)$ on the Pareto frontier.
+We now extract exact finite-size and uniform asymptotic scaling laws for the minimum disturbance $1 - F_{\max}(G)$ on the Pareto frontier.
 
-\begin{corollary}[Exact Disturbance Formula and Asymptotic Scaling Laws]
+\begin{corollary}[Exact Disturbance Formula and Uniform Asymptotic Scaling]
 \label{cor:asymptotics}
-Parametrize the Pareto estimation interval $\left[\frac{N}{N+d-1},\, \frac{N+1}{N+d}\right]$ by the normalized information gain
+Parametrize the Pareto estimation interval $\left[\frac{N}{L},\, \frac{N+1}{S}\right]$ by the normalized information gain
 \begin{equation}
-x := \frac{G - G_{\min}}{G_{\max} - G_{\min}} \in [0,1], \qquad G_{\min} := \frac{N}{N+d-1},\quad G_{\max} := \frac{N+1}{N+d},
+x := \frac{G - G_{\min}}{G_{\max} - G_{\min}} \in [0,1], \qquad G_{\min} := \frac{N}{L},\quad G_{\max} := \frac{N+1}{S},
 \end{equation}
-so that $G_{\max} - G_{\min} = \frac{d-1}{(N+d)(N+d-1)}$. Then for every $N \ge 1$, $d \ge 2$, and $x \in [0,1]$:
+so that $G_{\max} - G_{\min} = \frac{d-1}{SL}$. Then for every $N \ge 1$, $d \ge 2$, and $x \in [0,1]$:
 \begin{enumerate}
 \item[(a)] \textbf{Exact finite-$(N,d)$ minimum disturbance:}
-\begin{equation}
+\begin{align}
 \label{eq:dist-exact}
-1 - F_{\max}(x) = \frac{d - 1}{(N + d)(N + d - 1)}\left(2N + (d - 1 - N)x - 2\sqrt{N(1-x)\big(N + (d-1)x\big)}\right).
-\end{equation}
+1 - F_{\max}(x) &= \frac{d - 1}{SL}\left(\sqrt{N + (d-1)x} - \sqrt{N(1-x)}\right)^2 \nonumber\\
+&= \frac{d - 1}{SL}\left(2N + (d - 1 - N)x - 2\sqrt{N(1-x)\big(N + (d-1)x\big)}\right).
+\end{align}
 \item[(b)] \textbf{Uniform large-$N$ scaling law:} For every fixed $d \ge 2$, uniformly over $x \in [0,1]$ as $N \to \infty$,
 \begin{equation}
 \label{eq:asymp-N}
-1 - F_{\max}(x) = \frac{d - 1}{N}\big(1 - \sqrt{1-x}\big)^2 + O\!\left(\frac{1}{N^2}\right).
+1 - F_{\max}(x) = \frac{d - 1}{N}\big(1 - \sqrt{1-x}\big)^2 + O_d\!\left(\frac{1}{N^2}\right).
 \end{equation}
-\item[(c)] \textbf{Large-$d$ convergence and uniform quantum coherent advantage:} For every fixed $N \ge 1$ and every fixed $x \in (0, 1]$, as $d \to \infty$,
+\item[(c)] \textbf{Uniform large-$d$ convergence and quantum coherent advantage:} Uniformly for all $N \ge 1$, $d \ge 2$, and $x \in [0,1]$,
+\begin{align}
+&\frac{d-1}{SL}\Big((d-1-N)x - 2\sqrt{N(d-1)x(1-x)}\Big) \le 1 - F_{\max}(x) \nonumber\\
+&\qquad\qquad \le \frac{d-1}{SL}\Big(2N + (d-1-N)x - 2\sqrt{N(d-1)x(1-x)}\Big). \label{eq:uniform-d-bound}
+\end{align}
+Consequently, for every fixed $N \ge 1$, uniformly over the entire closed interval $x \in [0,1]$ as $d \to \infty$,
 \begin{equation}
 \label{eq:asymp-d}
-1 - F_{\max}(x) = x - \frac{2\sqrt{N x(1-x)}}{\sqrt{d}} + O\!\left(\frac{1}{d}\right),
+1 - F_{\max}(x) = x - \frac{2\sqrt{N x(1-x)}}{\sqrt{d}} + O_N\!\left(\frac{1}{d}\right).
 \end{equation}
-while at $x = 0$, $1 - F_{\max}(0) = 0$ identically. Moreover, uniformly for all $N \ge 1$, $d \ge 2$, and $x \in [0,1]$,
-\begin{align}
-&\frac{d-1}{(N+d)(N+d-1)}\Big((d-1-N)x - 2\sqrt{N(d-1)x(1-x)}\Big) \le 1 - F_{\max}(x) \nonumber\\
-&\qquad\qquad \le \frac{d-1}{(N+d)(N+d-1)}\Big(2N + (d-1-N)x - 2\sqrt{N(d-1)x(1-x)}\Big). \label{eq:uniform-d-bound}
-\end{align}
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
 Substituting $G = G_{\min} + x(G_{\max} - G_{\min})$ gives
 \begin{equation}
-G_{\max} - G = \frac{(d-1)(1-x)}{(N+d)(N+d-1)}, \qquad G - \frac{N}{N+d} = \frac{N + (d-1)x}{(N+d)(N+d-1)}.
+G_{\max} - G = \frac{(d-1)(1-x)}{SL}, \qquad G - \frac{N}{S} = \frac{N + (d-1)x}{SL}.
 \end{equation}
 Inserting these into~\eqref{eq:mf-proved} and simplifying
 \begin{equation}
-1 - F_{\max}(x) = \frac{N+d-1}{N+d} - \left(\sqrt{(d-1)(G_{\max}-G)} + \sqrt{N\left(G - \frac{N}{N+d}\right)}\right)^2
+1 - F_{\max}(x) = \frac{L}{S} - \left(\sqrt{(d-1)(G_{\max}-G)} + \sqrt{N\left(G - \frac{N}{S}\right)}\right)^2
 \end{equation}
-directly yields~\eqref{eq:dist-exact}.
+directly yields the second line of~\eqref{eq:dist-exact}, and completing the square using $N + (d-1)x + N(1-x) = 2N + (d-1-N)x$ gives the compact squared form in the first line of~\eqref{eq:dist-exact}.
 
-For~(b), factor $N$ out of the radical in~\eqref{eq:dist-exact}: $\sqrt{N + (d-1)x} = \sqrt{N}\sqrt{1 + \frac{(d-1)x}{N}}$. For fixed $d \ge 2$, the ratio $u := (d-1)x/N$ satisfies $0 \le u \le (d-1)/N$, so $1 \le \sqrt{1+u} \le 1 + \frac{u}{2}$ holds uniformly on $x \in [0,1]$. Substituting into~\eqref{eq:dist-exact} gives
+For~(b), factor $N$ out of the radical in~\eqref{eq:dist-exact}: $\sqrt{N + (d-1)x} = \sqrt{N}\sqrt{1 + \frac{(d-1)x}{N}}$. For fixed $d \ge 2$, $u := (d-1)x/N$ satisfies $0 \le u \le (d-1)/N$, so $1 \le \sqrt{1+u} \le 1 + \frac{u}{2}$ holds uniformly on $x \in [0,1]$. Substituting into~\eqref{eq:dist-exact} yields
 \begin{equation}
-1 - F_{\max}(x) = \frac{d-1}{N}\big(2 - x - 2\sqrt{1-x}\big) + O(N^{-2}) = \frac{d-1}{N}\big(1 - \sqrt{1-x}\big)^2 + O(N^{-2})
+1 - F_{\max}(x) = \frac{d-1}{N}\big(1 - \sqrt{1-x}\big)^2 + O_d(N^{-2})
 \end{equation}
 uniformly for $x \in [0,1]$.
 
-For~(c), the elementary inequalities $\sqrt{(d-1)x} \le \sqrt{N + (d-1)x} \le \sqrt{(d-1)x} + \sqrt{N}$ hold for all $N \ge 1$, $d \ge 2$, and $x \in [0,1]$. Multiplying by $-2\sqrt{N(1-x)}$ and noting that $2N - 2N\sqrt{1-x} \ge 0$ yields the uniform two-sided bound~\eqref{eq:uniform-d-bound}. For fixed $N \ge 1$ and fixed $x \in (0,1]$, expanding $\sqrt{N + (d-1)x} = \sqrt{dx}\sqrt{1 + (N-x)/(dx)} = \sqrt{dx} + O(d^{-1/2})$ and $\frac{d-1}{(N+d)(N+d-1)} = \frac{1}{d} + O(d^{-2})$ in~\eqref{eq:dist-exact} gives~\eqref{eq:asymp-d}.
+For~(c), the elementary inequalities $\sqrt{(d-1)x} \le \sqrt{N + (d-1)x} \le \sqrt{(d-1)x} + \sqrt{N}$ hold for all $N \ge 1$, $d \ge 2$, and $x \in [0,1]$. Multiplying by $-2\sqrt{N(1-x)}$ and using $2N - 2N\sqrt{1-x} \ge 0$ yields the uniform two-sided bound~\eqref{eq:uniform-d-bound}. For fixed $N \ge 1$, both $\frac{(d-1)(d-1-N)}{SL} = 1 + O_N(d^{-1})$ and $\frac{(d-1)^{3/2}}{SL} = d^{-1/2} + O_N(d^{-3/2})$ hold independently of $x$, while the upper and lower bounds in~\eqref{eq:uniform-d-bound} differ by $\frac{2N(d-1)}{SL} = O_N(d^{-1})$ independently of $x$. Because $x \in [0,1]$ and $\sqrt{x(1-x)} \in [0, 1/2]$ are uniformly bounded,~\eqref{eq:asymp-d} follows uniformly across the entire closed interval $x \in [0,1]$.
 \end{proof}
 
-Figure~\ref{fig:asymp} verifies both asymptotic regimes numerically at $60$-digit precision. In the large-$N$ limit, the rescaled disturbance $\frac{N}{d-1}(1-F_{\max}(x))$ collapses onto the universal curve $(1-\sqrt{1-x})^2$; in the large-$d$ limit, the Pareto curve approaches the classical linear mixing line $1 - F_{\max}(x) = x$, with an explicit $O(d^{-1/2})$ quantum coherent-superposition advantage.
+Figure~\ref{fig:asymp} illustrates both asymptotic regimes numerically at $60$-digit precision. In the large-$N$ limit, the rescaled disturbance $\frac{N}{d-1}(1-F_{\max}(x))$ collapses uniformly onto $(1-\sqrt{1-x})^2$; in the large-$d$ limit, the Pareto curve approaches the classical linear mixing line $1 - F_{\max}(x) = x$ uniformly on $[0,1]$, with an explicit $O(d^{-1/2})$ quantum coherent-superposition advantage.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.96\textwidth]{../figures/fig3_asymptotics.pdf}
-\caption{Exact finite-$(N,d)$ disturbance $1 - F_{\max}(x)$ versus asymptotic scaling laws (Corollary~\ref{cor:asymptotics}), computed via $60$-digit \texttt{mpmath}. (a) Uniform large-$N$ collapse of $\frac{N}{d-1}(1-F_{\max}(x))$ onto $(1-\sqrt{1-x})^2$ at $d=4$. (b) Convergence of $1 - F_{\max}(x)$ to the classical mixing line $x$ at $N=3$ as $d \to \infty$, exhibiting the $O(d^{-1/2})$ quantum coherent advantage.}
+\caption{Exact finite-$(N,d)$ disturbance $1 - F_{\max}(x)$ versus asymptotic scaling laws (Corollary~\ref{cor:asymptotics}), computed via $60$-digit \texttt{mpmath}. (a) Uniform large-$N$ collapse of $\frac{N}{d-1}(1-F_{\max}(x))$ onto $(1-\sqrt{1-x})^2$ at $d=4$. (b) Uniform convergence of $1 - F_{\max}(x)$ to the classical mixing line $x$ at $N=3$ as $d \to \infty$, exhibiting the $O(d^{-1/2})$ quantum coherent advantage.}
 \label{fig:asymp}
 \end{figure}
 
 \section{Exact Numerical Benchmarks and Multi-Layer Verification}
 \label{sec:verification}
 
-To provide independent machine-auditable confirmation of every exact formula, spectral gap, and boundary theorem across concrete $(N,d)$ pairs, we constructed a four-layer verification repository accompanying this paper. Tables~\ref{tab:exact-rational} and~\ref{tab:hp-gaps} list exact rational invariants verified with zero floating-point arithmetic (\texttt{verify/verify\_zero\_float.py}) and high-precision spectral-gap and midpoint fidelity benchmarks verified at $60$-digit precision (\texttt{verify/hp\_check.py}).
+To provide independent machine-auditable confirmation of our spectral formulas, spectral gaps, stability saturation, and finite-design constructions across concrete $(N,d)$ pairs, we constructed a four-layer verification repository accompanying this paper. Tables~\ref{tab:exact-rational} and~\ref{tab:hp-gaps} list exact rational invariants certified with zero floating-point arithmetic (\texttt{verify/verify\_zero\_float.py}) and high-precision spectral-gap and midpoint fidelity benchmarks certified at $60$-digit precision (\texttt{verify/hp\_check.py}).
 
-For Table~\ref{tab:exact-rational}, in addition to the exact region endpoints $G_{\mathrm{low}} = \frac{1}{N+d}$, $G_{\mathrm{anti}} = \frac{1}{N+d-1}$, $G_{\min} = \frac{N}{N+d-1}$, $G_{\max} = \frac{N+1}{N+d}$, and crossover $p_* = \frac{2}{2N+d}$, we include a universal family of exact rational interior witness points on the Mi\v{s}ta-Fiur\'{a}\v{s}ek frontier obtained by setting $\alpha^2 = \frac{4N}{4N+d-1}$ and $\beta^2 = \frac{d-1}{4N+d-1}$ in~\eqref{eq:opt-vec}, yielding
+For Table~\ref{tab:exact-rational}, in addition to the exact region endpoints $G_{\mathrm{low}} = 1/S$, $G_{\mathrm{anti}} = 1/L$, $G_{\min} = N/L$, $G_{\max} = (N+1)/S$, and crossover $p_* = 2/(2N+d)$, we include a universal family of exact rational interior witness points on the Mi\v{s}ta-Fiur\'{a}\v{s}ek frontier obtained by setting $\alpha^2 = \frac{4N}{4N+d-1}$ and $\beta^2 = \frac{d-1}{4N+d-1}$ in~\eqref{eq:opt-vec}, yielding
 \begin{equation}
 \label{eq:rat-witness}
-G_{\mathrm{rat}} = \frac{N}{N+d} + \frac{4N}{(N+d)(4N+d-1)}, \quad F_{\mathrm{rat}} = \frac{1}{N+d} + \frac{(2N+d-1)^2}{(N+d)(4N+d-1)},
+G_{\mathrm{rat}} = \frac{N}{S} + \frac{4N}{S(4N+d-1)}, \quad F_{\mathrm{rat}} = \frac{1}{S} + \frac{(2N+d-1)^2}{S(4N+d-1)},
 \end{equation}
-with tangent weight $p_{\mathrm{tan}} = 2/(2N+d+1)$,
-at which $\mu_+(N; N,d,p_{\mathrm{tan}}) = (N+d)(p_{\mathrm{tan}} F_{\mathrm{rat}} + (1-p_{\mathrm{tan}}) G_{\mathrm{rat}}) \in \mathbb{Q}$ is an exact rational root of the top characteristic quadratic, formalized in Lean~4.36.0 as \texttt{rational\_interior\_witness\_tradeoff}.
+with tangent weight $p_{\mathrm{tan}} = 2/(2N+d+1)$. At $p = p_{\mathrm{tan}}$, $\mu_+(N; N,d,p_{\mathrm{tan}}) = S(p_{\mathrm{tan}} F_{\mathrm{rat}} + (1-p_{\mathrm{tan}}) G_{\mathrm{rat}}) \in \mathbb{Q}$ is an exact rational root of the top characteristic quadratic (verified over $\mathbb{Q}$ in \texttt{verify/verify\_zero\_float.py}), while the cleared-denominator squared trade-off identity~\eqref{eq:mf-proved} at $(G_{\mathrm{rat}}, F_{\mathrm{rat}})$ is verified universally over $\mathbb{Z}$ in Lean~4.36.0 as \texttt{rational\_interior\_witness\_tradeoff}.
+
+For Table~\ref{tab:hp-gaps}, define the incoherent linear-mixing baseline between the two Pareto endpoints $(G_{\min}, 1)$ and $(G_{\max}, G_{\max})$ at normalized information gain $x \in [0,1]$ by
+\begin{equation}
+\label{eq:F-incoh}
+F_{\mathrm{incoh}}(x) := (1-x)\cdot 1 + x\, G_{\max} = 1 - \frac{d-1}{S}\, x.
+\end{equation}
+Table~\ref{tab:hp-gaps} reports the midpoint ($x = 1/2$, $G_{1/2} = (G_{\min}+G_{\max})/2$) optimal fidelity $F_{\max}(G_{1/2})$, the coherent advantage $F_{\max}(G_{1/2}) - F_{\mathrm{incoh}}(1/2)$, the leading eigenvalue $\mu_{\max}$ at $p = 1/2$, and the exact spectral gaps $\Delta(N,d,1/2)$ and $\Delta(N,d,p_*)$.
 
 \begin{table}[htbp]
 \centering
@@ -585,7 +646,7 @@ $(5,3)$ & $21$ & $63$  & $1/8$ & $1/7$ & $5/7$ & $3/4$ & $2/13$ & $65/88$ & $83/
 
 \begin{table}[htbp]
 \centering
-\caption{High-precision ($60$-digit \texttt{mpmath}, rounded to $6$ decimal places) midpoint fidelities at $x = 1/2$ ($G_{1/2} = (G_{\min}+G_{\max})/2$), quantum coherent advantage $F_{\max}(G_{1/2}) - F_{\mathrm{incoh}}(G_{1/2})$, leading eigenvalue $\mu_{\max}$ at $p=1/2$, and exact spectral gaps $\Delta(N,d,1/2)$ and $\Delta(N,d,p_*)$, certified by \texttt{verify/hp\_check.py}.}
+\caption{High-precision ($60$-digit \texttt{mpmath}, rounded to $6$ decimal places) midpoint fidelities at $x = 1/2$ ($G_{1/2} = (G_{\min}+G_{\max})/2$), quantum coherent advantage $F_{\max}(G_{1/2}) - F_{\mathrm{incoh}}(1/2)$ with $F_{\mathrm{incoh}}$ defined in~\eqref{eq:F-incoh}, leading eigenvalue $\mu_{\max}$ at $p=1/2$, and exact spectral gaps $\Delta(N,d,1/2)$ and $\Delta(N,d,p_*)$, certified by \texttt{verify/hp\_check.py}.}
 \label{tab:hp-gaps}
 \small
 \begin{tabular}{@{}rrrrrrr@{}}
@@ -610,22 +671,22 @@ $(10,3)$ & $0.839744$ & $0.985031$ & $0.061954$ & $11.922144$ & $0.539653$ & $0.
 \section{Conclusion}
 \label{sec:conclusion}
 
-We have unconditionally proved the 2006 Mi\v{s}ta-Fiur\'{a}\v{s}ek conjecture on optimal partial estimation of $N \ge 1$ identical copies of an unknown pure $d$-level quantum state for all Hilbert space dimensions $d \ge 2$. The resolution rests on an exact occupation-difference conservation law $\mathbf{c} = \mathbf{n} - \mathbf{e}_k$ that decomposes the full weighted fidelity operator $R_p^{(d)}$ on $\SymH{N}{d} \otimes \cH^{(d)}$ into one-dimensional boundary blocks and $d$-dimensional identity-plus-rank-two interior blocks. This structure yields the complete exact spectrum with multiplicities (Theorem~\ref{thm:spectrum}), strict simplicity of the top eigenvalue for all $p \in (0,1)$ with an exact spectral gap crossover at $p_*(N,d) = 2/(2N+d)$ ($N \ge 2$) and sharp quantitative stability (Theorem~\ref{thm:gap}), the complete two-dimensional achievable fidelity region $\cR(N,d)$ over all quantum instruments with pure or mixed estimates (Theorem~\ref{thm:region}), and exact large-$N$ and large-$d$ asymptotic scaling laws (Corollary~\ref{cor:asymptotics}).
+We have established the complete exact spectral theory, spectral-gap crossover law, quantitative stability, and full two-dimensional achievable fidelity region for $N$-copy qudit partial estimation ($N \ge 1$, $d \ge 2$). The exact occupation-difference conservation law $\mathbf{c} = \mathbf{n} - \mathbf{e}_k$ decomposes the full weighted fidelity operator $R_p^{(d)}$ on $\SymH{N}{d} \otimes \cH^{(d)}$ into one-dimensional boundary blocks and $d$-dimensional interior blocks on which $(N+1)D(N+1,d)R_p^{(d)}$ is a scalar multiple of the identity plus an operator of rank at most two (rank two for $p \in (0,1)$ and rank one for $p \in \{0,1\}$). Complementing the recent Lean~4 verification of the upper Mi\v{s}ta-Fiur\'{a}\v{s}ek Pareto frontier in~\cite{TrureturingPR18777}, this structural decomposition yields the complete exact spectrum with multiplicities across all $dD(N,d)$ dimensions and explicit endpoint spectra (Theorem~\ref{thm:spectrum}), strict simplicity of the top eigenvalue for all $p \in (0,1)$ with an exact second-eigenvalue crossover at $p_*(N,d) = 2/(2N+d)$ ($N \ge 2$), sharp quantitative stability certifying robust uniqueness of the normalized covariant generator, and endpoint uniqueness via eigenspace compression (Theorem~\ref{thm:gap}), the complete two-dimensional achievable fidelity region $\cR(N,d)$ over all measurable instruments with pure or mixed estimates together with finite-design realizability (Proposition~\ref{prop:covariant} and Theorem~\ref{thm:region}), and exact squared disturbance formulas with uniform large-$N$ and large-$d$ asymptotic scaling laws (Corollary~\ref{cor:asymptotics}).
 
 \appendix
 
-\section{Reproducibility Manifest, Exact Script Coverage, and Lean~4 Formalization}
+\section{Reproducibility Manifest, Exact Script Coverage, and Supporting Lean~4 Lemmas}
 \label{app:repro}
 
-All code, formal proofs, test suites, figure-generation scripts, and LaTeX sources are archived in the public MIT-licensed repository:
+All code, supporting Lean~4 lemmas, test suites, figure-generation scripts, and LaTeX sources are archived in the public MIT-licensed repository (release tag \texttt{v1.1.0}):
 \begin{center}
 \url{https://github.com/lluiseriksson/mista-fiurasek-qudit-partial-estimation}
 \end{center}
-Every verification layer was executed cleanly in an isolated Linux environment (Python~3.12.3, \texttt{mpmath}~1.3.0, \texttt{pytest}~9.2.0, Lean~4.36.0) with continuous integration green prior to submission.
+Every verification layer was executed cleanly in an isolated Linux environment (Python~3.12.3, \texttt{mpmath}~1.3.0, \texttt{pytest}~9.2.0, Lean~4.36.0) with GitHub Actions continuous integration passing prior to submission.
 
 \subsection{Exact Script Coverage Matrix}
 
-Table~\ref{tab:coverage} specifies the exact scope verified by each automated layer, distinguishing exact rational verification over $\mathbb{Q}$, $60$-digit floating-point verification, adversarial \texttt{pytest} controls, and universal Lean~4.36.0 proofs.
+Table~\ref{tab:coverage} specifies the exact scope verified by each automated layer, distinguishing exact rational verification over $\mathbb{Q}$, $60$-digit floating-point verification, floating-point \texttt{pytest} checks and negative controls, and supporting universal arithmetic and combinatorial lemmas in Lean~4.36.0.
 
 \begin{table}[htbp]
 \centering
@@ -636,28 +697,28 @@ Table~\ref{tab:coverage} specifies the exact scope verified by each automated la
 \toprule
 Artifact / Command & Engine & Exact Scope Verified \\
 \midrule
-\texttt{verify/verify\_zero\_float.py} & Python 3.12 exact \texttt{Fraction}, AST $(0,0,0)$ & Full-space exact characteristic polynomial $\det(\lambda \id - T_p) \in \mathbb{Q}[\lambda]$ for $14$ triples $(N,d,p)$ up to dimension $45$; $4{,}950$ exact rational discriminant, spectral-gap, and crossover checks ($2 \le d \le 11$, $1 \le N \le 11$); every exact rational cell of Table~\ref{tab:exact-rational}. \\
-\texttt{verify/hp\_check.py} & \texttt{mpmath} ($60$ digits) & Full Hermitian diagonalization of $T_p$ against Theorem~\ref{thm:spectrum} for $8$ cases (max spectral error $1.56 \times 10^{-60}$); every decimal cell of Table~\ref{tab:hp-gaps}; asymptotic convergence checks in $N$ and $d$; tightness of stability bound~\eqref{eq:stability} (error $9.72 \times 10^{-63}$). \\
-\texttt{tests/test\_mista\_fiurasek.py} & \texttt{pytest -v -W error} ($14$ tests) & Exact spectrum checks; independent exact $3$-design ($d=2, N=1,2$) and $2$-design ($d=3, N=1$) integrations of $R_F^{(d)}$ and $R_G^{(d)}$; $4$ adversarial negative controls (non-PSD violation, suboptimal-block gap saturation, anti-estimation impossibility of $F=1$ for $G < 1/(N+d-1)$, incoherent-mixture suboptimality). \\
+\texttt{verify/verify\_zero\_float.py} & Python 3.12 exact \texttt{Fraction}, AST $(0,0,0)$ & Full-space exact characteristic polynomial $\det(\lambda \id - T_p) \in \mathbb{Q}[\lambda]$ for $24$ triples $(N,d,p)$ up to dimension $45$ ($14$ interior weights plus $10$ endpoint weights $p \in \{0,1\}$, including explicit endpoint spectra~\eqref{eq:spec-p0} and~\eqref{eq:spec-p1} and simple top eigenvalue at $N=1, p=1$); $4{,}950$ exact rational discriminant, spectral-gap, and crossover checks ($2 \le d \le 11$, $1 \le N \le 11$); every exact rational cell of Table~\ref{tab:exact-rational} and tangent-root checks for~\eqref{eq:rat-witness}. \\
+\texttt{verify/hp\_check.py} & \texttt{mpmath} ($60$ digits) & Full Hermitian diagonalization of $T_p$ against Theorem~\ref{thm:spectrum} for $8$ cases (max spectral error $1.56 \times 10^{-60}$); every decimal cell of Table~\ref{tab:hp-gaps}; finite-$(N,d)$ numerical asymptotic checks at selected parameters; non-tautological matrix-level saturation test of~\eqref{eq:stability} on explicitly constructed mixed and coherent density matrices at $(N=2, d=3, p=1/2)$ (max error $1.37 \times 10^{-60}$); endpoint check at $(N=1,d=2,p=1)$. \\
+\texttt{tests/test\_mista\_fiurasek.py} & \texttt{pytest -v -W error} ($15$ tests, NumPy float64) & Block-diagonal spectrum checks; floating-point $3$-design ($d=2, N=1,2$) and $2$-design ($d=3, N=1$) moment integrations of $R_F^{(d)}$ and $R_G^{(d)}$; explicit finite-design covariant instrument realization verifying $K$-invariance, $\chi_m \ge 0$, trace preservation $\sum_m \Tr_{\mathrm{out}}[\chi_m] = \SymP{N}{d}$, and state-independent $(G,F)$ attainment on random pure states; $4$ adversarial negative controls (non-PSD violation, suboptimal-block gap saturation, anti-estimation impossibility of $F=1$ for $G < 1/L$, incoherent-mixture suboptimality). \\
 \texttt{scripts/make\_figures.py} & \texttt{mpmath} ($60$ digits) & Generates Figures~\ref{fig:region}, \ref{fig:gap}, and~\ref{fig:asymp} in \texttt{figures/} directly from $60$-digit evaluations of exact closed-form expressions. \\
-\texttt{scripts/check\_tex\_parity.py} & Python 3.12 parser & Parses every rational and decimal cell directly from Tables~\ref{tab:exact-rational} and~\ref{tab:hp-gaps} in \texttt{paper/main.tex} and verifies exact match with \texttt{verify/zero\_float\_results.json} and \texttt{verify/hp\_results.json}. \\
-\texttt{lean/MistaFiurasek.lean}, \texttt{lean/AuditAxioms.lean} & Lean~4.36.0, pure \texttt{Init}, strict warnings-as-error & $19$ universal theorems over $\mathbb{N}$ and $\mathbb{Z}$ (Table~\ref{tab:lean}); zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}; all axioms strictly within $\{\mathrm{propext}, \mathrm{Quot.sound}\}$. \\
+\texttt{scripts/check\_tex\_parity.py} & Python 3.12 parser & Parses every rational and decimal cell directly from Tables~\ref{tab:exact-rational} and~\ref{tab:hp-gaps} in \texttt{paper/main.tex} and verifies exact match with \texttt{verify/zero\_float\_results.json} and \texttt{verify/hp\_results.json}, plus zero-dash and author-string audits on \texttt{paper/main.pdf}. \\
+\texttt{lean/MistaFiurasek.lean}, \texttt{lean/AuditAxioms.lean} & Lean~4.36.0, pure \texttt{Init}, strict warnings-as-error & $19$ supporting universal arithmetic and combinatorial lemmas over $\mathbb{N}$ and $\mathbb{Z}$ (Table~\ref{tab:lean}); zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}; all axioms strictly within $\{\mathrm{propext}, \mathrm{Quot.sound}\}$. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Pure-Init Lean~4.36.0 Formalization Inventory}
+\subsection{Supporting Pure-Init Lean~4.36.0 Lemma Inventory}
 
-Table~\ref{tab:lean} catalogs all $19$ universal theorems proved in \texttt{lean/MistaFiurasek.lean} and audited by \texttt{lean/AuditAxioms.lean}. To be explicit about formalization scope, these Lean theorems formalize the universal combinatorial, binomial, polynomial-discriminant, monotonicity, crossover, region-separation, cleared-denominator endpoint and witness, quadratic-form, and discrete spectral-stability inequalities over $\mathbb{N}$ and $\mathbb{Z}$ for arbitrary symbolic parameters $(N,d,a,r,q)$, whereas the continuous Haar integration, Schur-lemma covariant reduction, and real-square-root spectral steps are proved analytically in Sections~\ref{sec:setup} through~\ref{sec:region} and independently verified in Layers~1 through~3.
+Table~\ref{tab:lean} catalogs all $19$ supporting universal lemmas proved in \texttt{lean/MistaFiurasek.lean} and audited by \texttt{lean/AuditAxioms.lean}. To be explicit about formalization scope, these Lean declarations formalize universal combinatorial, binomial, cleared-denominator polynomial-discriminant, monotonicity, crossover, region-separation, cleared-denominator endpoint and witness, quadratic-form coefficient rearrangement, and discrete finite-list weighted-average inequalities over $\mathbb{N}$ and $\mathbb{Z}$ for arbitrary symbolic parameters $(N,d,a,r,q)$. The continuous Haar integration, Borel covariant reduction, operator-theoretic block decomposition, real-square-root spectral steps, and asymptotic uniformity bounds are proved analytically in Sections~\ref{sec:setup} through~\ref{sec:region} and independently cross-checked in Layers~1 through~3.
 
 \begin{table}[htbp]
 \centering
-\caption{All $19$ universal theorems in \texttt{lean/MistaFiurasek.lean} (Lean~4.36.0, pure \texttt{Init}, built with warnings as errors). Every theorem uses only standard constructive axioms $\subseteq \{\mathrm{propext}, \mathrm{Quot.sound}\}$ (no \texttt{Classical.choice}, no \texttt{sorryAx}, no \texttt{native\_decide}).}
+\caption{All $19$ supporting universal arithmetic and combinatorial lemmas in \texttt{MistaFiurasek.lean} (Lean~4.36.0, pure \texttt{Init}, warnings as errors). Every lemma uses only constructive axioms $\subseteq \{\mathrm{propext}, \mathrm{Quot.sound}\}$ (no \texttt{Classical.choice}, \texttt{sorryAx}, or \texttt{native\_decide}).}
 \label{tab:lean}
 \footnotesize
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{5.9cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{7.5cm} @{}}
 \toprule
-Lean Theorem Identifier & Scope Type & Mathematical Statement Formalized \\
+Lean Lemma Identifier & Scope Type & Arithmetic / Combinatorial Statement Formalized \\
 \midrule
 \texttt{binom\_pascal} & Universal ($\mathbb{N}$) & $\binom{n+1}{k+1} = \binom{n}{k} + \binom{n}{k+1}$ (zero axioms). \\
 \texttt{pascal\_dim\_decomposition} & Universal ($\mathbb{N}$) & $d\binom{N+d-2}{d-2} + d\binom{N+d-2}{d-1} = d\,D(N,d)$ for $N \ge 1, d \ge 2$. \\
@@ -665,26 +726,26 @@ Lean Theorem Identifier & Scope Type & Mathematical Statement Formalized \\
 \texttt{binom\_upper\_absorption} & Universal ($\mathbb{N}$) & $(n+1-k)\binom{n+1}{k} = (n+1)\binom{n}{k}$ for $k \le n$. \\
 \texttt{binomial\_ratio\_cancellation} & Universal ($\mathbb{N}$) & $(N+d)D(N,d) = (N+1)D(N+1,d)$ for $N \ge 1, d \ge 2$. \\
 \texttt{discriminant\_identity} & Universal ($\mathbb{Z}$) & Cleared-denominator identity~\eqref{eq:disc-exact} for all $N,d,a,r,q$. \\
-\texttt{mu\_plus\_strict\_mono} & Universal ($\mathbb{Z}$) & Strict increase of linear term and discriminant in $a < N$ for $0 < r < q$. \\
+\texttt{mu\_plus\_strict\_mono} & Universal ($\mathbb{Z}$) & Strict increase of scaled linear term and discriminant in $a < N$ for $0 < r < q$. \\
 \texttt{top\_block\_strict\_gt\_1d} & Universal ($\mathbb{Z}$) & $(q - r(N+d))^2 < \mathrm{discInt}(N,d,N,r,q)$ for $N \ge 1, 0 < r < q$. \\
 \texttt{crossover\_factorization} & Universal ($\mathbb{Z}$) & Exact identity~\eqref{eq:cross-factor} cleared by $q^2$. \\
-\texttt{crossover\_exact\_at\_pstar} & Universal ($\mathbb{Z}$) & Exact equality and positivity $4N+d-4 > 0$ at $p_* = 2/(2N+d)$. \\
-\texttt{crossover\_regime\_below} & Universal ($\mathbb{Z}$) & Boundary dominance $\mu_+(N-1) < \mu_{\mathrm{1D}}^{\max}$ for $0 < r/q < p_*$. \\
-\texttt{crossover\_regime\_above} & Universal ($\mathbb{Z}$) & Interior dominance $\mu_+(N-1) > \mu_{\mathrm{1D}}^{\max}$ for $p_* < r/q < 1$. \\
-\texttt{region\_separation\_bounds} & Universal ($\mathbb{Z}$) & $g_{\mathrm{top}}(1) < 2$, $g_{\mathrm{top}}(N) > N$, and endpoint ordering for $N,d \ge 2$. \\
-\texttt{mista\_fiurasek\_endpoint\_Gmin} & Universal ($\mathbb{Z}$) & Cleared-denominator identity~\eqref{eq:mf-proved} at $(G_{\min}, 1)$. \\
-\texttt{rational\_interior\_witness\_tradeoff} & Universal ($\mathbb{Z}$) & Cleared-denominator identity~\eqref{eq:mf-proved} for witness~\eqref{eq:rat-witness}. \\
-\texttt{anti\_estimation\_peak\_identity} & Universal ($\mathbb{Z}$) & Cleared-denominator identity~\eqref{eq:anti-arc} at $(1/(N+d-1), 1)$. \\
+\texttt{crossover\_exact\_at\_pstar} & Universal ($\mathbb{Z}$) & Exact integer vanishing and positivity $4N+d-4 > 0$ at $p_* = 2/(2N+d)$. \\
+\texttt{crossover\_regime\_below} & Universal ($\mathbb{Z}$) & Cleared-denominator inequality for $0 < r/q < p_*$. \\
+\texttt{crossover\_regime\_above} & Universal ($\mathbb{Z}$) & Cleared-denominator inequality for $p_* < r/q < 1$. \\
+\texttt{region\_separation\_bounds} & Universal ($\mathbb{Z}$) & Cleared-denominator inequalities $g_{\mathrm{top}}(1) < 2$, $g_{\mathrm{top}}(N) > N$ ($N,d \ge 2$). \\
+\texttt{mista\_fiurasek\_endpoint\_Gmin} & Universal ($\mathbb{Z}$) & Cleared-denominator squared identity~\eqref{eq:mf-proved} at $(G_{\min}, 1)$. \\
+\texttt{rational\_interior\_witness\_tradeoff} & Universal ($\mathbb{Z}$) & Cleared-denominator squared identity~\eqref{eq:mf-proved} at witness~\eqref{eq:rat-witness}. \\
+\texttt{anti\_estimation\_peak\_identity} & Universal ($\mathbb{Z}$) & Cleared-denominator squared identity~\eqref{eq:anti-arc} at $(1/L, 1)$. \\
 \texttt{spectral\_stability\_rest} & Universal (List $\mathbb{Z}$) & $\sum w_i \lambda_i \le (\sum w_i)\lambda_1$ for all $w_i \ge 0, \lambda_i \le \lambda_1$. \\
-\texttt{spectral\_stability\_gap\_bound} & Universal (List $\mathbb{Z}$) & Discrete stability inequality underlying~\eqref{eq:stability}. \\
-\texttt{top\_quadratic\_form\_identity} & Universal ($\mathbb{Z}$) & Equivalence of $(N+d)(pF+(1-p)G)$ on~\eqref{eq:opt-vec} with $M(N)$. \\
+\texttt{spectral\_stability\_gap\_bound} & Universal (List $\mathbb{Z}$) & Discrete finite-list weighted-average inequality underlying~\eqref{eq:stability}. \\
+\texttt{top\_quadratic\_form\_identity} & Universal ($\mathbb{Z}$) & Cleared-denominator coefficient rearrangement equating~\eqref{eq:opt-vec} with $M(N)$. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Reproduction Commands and Artifact Checksums}
 
-To reproduce all verification layers from a fresh clone of the repository:
+To reproduce all verification layers from a fresh clone of the repository (tag \texttt{v1.1.0}):
 \begin{verbatim}
 python3 verify/verify_zero_float.py
 python3 verify/hp_check.py
@@ -694,10 +755,10 @@ python3 scripts/check_tex_parity.py
 cd lean && lake build MistaFiurasek
 lake env lean -DwarningAsError=true AuditAxioms.lean
 \end{verbatim}
-The exact SHA-256 digests of the verification result files generated prior to publication are:
+The exact file SHA-256 digests of the saved verification result files (matching \texttt{sha256sum} byte-for-byte) are:
 \begin{itemize}
-\item \texttt{verify/zero\_float\_results.json}:\\ \texttt{\footnotesize f2ea91b9934222b8c5a1ec12a5024e2ba922f5f31c9780d0129954ccc32a3b10}
-\item \texttt{verify/hp\_results.json}:\\ \texttt{\footnotesize 097a9de1d3c7fccfedb9ada9fd67fe61c0c0e0db8363b2f4b7b0269709a85fe0}
+\item \texttt{verify/zero\_float\_results.json}:\\ \texttt{\footnotesize 187b5c49c48a0d644e563f0bec6ab3badbf02d2310bac7964890d6c2dfff547b}
+\item \texttt{verify/hp\_results.json}:\\ \texttt{\footnotesize bd9fabf2ed60d5035f4e8d8b55018cf8a92ee1b82674c27d613f8dbe207d63f3}
 \end{itemize}
 Complete per-file SHA-256 checksums for all tracked repository files (including \texttt{paper/main.tex}, \texttt{lean/MistaFiurasek.lean}, and \texttt{figures/*.pdf}) are recorded in \texttt{SHA256SUMS} at the repository root.
 
@@ -707,6 +768,13 @@ Complete per-file SHA-256 checksums for all tracked repository files (including 
 L.~Mi\v{s}ta, Jr.\ and J.~Fiur\'{a}\v{s}ek,
 \emph{Optimal partial estimation of quantum states from several copies},
 Phys.\ Rev.\ A \textbf{74}, 022316 (2006).
+
+\bibitem{TrureturingPR18777}
+{\raggedright
+The Omega Institute (\path{the-omega-institute/trureturing}),
+\emph{Lean~4 formalization of the Mi\v{s}ta-Fiur\'{a}\v{s}ek qudit partial estimation trade-off}
+(PR~\#18777, merged October~18, 2026; commit \path{ee6704aed0cd0fd20e18cdfc6568d9de67d8ecb8}, modules \path{OccupationPartialTransposeSpectral.lean} and \path{QuditPartialEstimationTradeoff.lean}),
+\url{https://github.com/the-omega-institute/trureturing/pull/18777}.\par}
 
 \bibitem{Banaszek01}
 K.~Banaszek,

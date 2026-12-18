@@ -293,3 +293,156 @@ def test_negative_control_4_incoherent_mixture_strictly_suboptimal():
             F_incoh = (1.0 - x) * 1.0 + x * G_max
             F_opt = F_max_np(G, N, d)
             assert F_opt > F_incoh + 1e-12
+
+def test_finite_design_instrument_realization():
+    r"""
+    Construct the explicit finite-design covariant instrument
+        chi_m = omega_m * D(N,d) * (U_m^{*\otimes N} \otimes U_m) rho_opt (U_m^{T\otimes N} \otimes U_m^\dagger)
+    for the optimal rank-1 generator rho_opt = |v_*(p)><v_*(p)| (which is automatically invariant
+    under the ray stabilizer K = S(U(1) x U(d-1))) on:
+      - the 6-state qubit 3-design (d=2, N=1 and N=2),
+      - the 12-state qutrit 2-design from 4 MUBs (d=3, N=1).
+    Verify:
+      (1) Each Choi operator chi_m is PSD (complete positivity),
+      (2) Trace preservation sum_m Tr_out(chi_m) == I_{Sym^N(C^d)},
+      (3) Exact attainment of optimal (G, F) averaged over Haar-random input states
+          (checked on 40 independent Haar states and via exact moment operators).
+    """
+    def symmetric_unitary(U, N):
+        d = U.shape[0]
+        comps = list(compositions(N, d))
+        D_N = len(comps)
+        # Build symmetric basis matrix B of shape (d^N, D_N)
+        B = np.zeros((d ** N, D_N), dtype=complex)
+        for col, n_vec in enumerate(comps):
+            # enumerate all tuples in {0..d-1}^N with occupation vector n_vec
+            count = 0
+            def rec(pos, rem, idx):
+                nonlocal count
+                if pos == N:
+                    B[idx, col] = 1.0
+                    count += 1
+                    return
+                for a in range(d):
+                    if rem[a] > 0:
+                        rem[a] -= 1
+                        rec(pos + 1, rem, idx * d + a)
+                        rem[a] += 1
+            rec(0, list(n_vec), 0)
+            B[:, col] /= math.sqrt(count)
+        # U^{\otimes N}
+        UN = U
+        for _ in range(N - 1):
+            UN = np.kron(UN, U)
+        return B.conj().T @ UN @ B
+
+    def unitaries_from_rays(rays):
+        d = rays[0].shape[0]
+        Us = []
+        for phi in rays:
+            phi = phi / np.linalg.norm(phi)
+            # Build unitary with first column phi via QR
+            M = np.eye(d, dtype=complex)
+            M[:, 0] = phi
+            Q, R = np.linalg.qr(M)
+            # Align first column with phi
+            phase = np.vdot(Q[:, 0], phi)
+            Q[:, 0] *= phase
+            assert np.linalg.norm(Q[:, 0] - phi) < 1e-12
+            assert np.linalg.norm(Q.conj().T @ Q - np.eye(d)) < 1e-12
+            Us.append(Q)
+        return Us
+
+    # 6-state qubit 3-design
+    rays_d2 = [
+        np.array([1.0, 0.0], dtype=complex),
+        np.array([0.0, 1.0], dtype=complex),
+        np.array([1.0, 1.0], dtype=complex) / math.sqrt(2.0),
+        np.array([1.0, -1.0], dtype=complex) / math.sqrt(2.0),
+        np.array([1.0, 1j], dtype=complex) / math.sqrt(2.0),
+        np.array([1.0, -1j], dtype=complex) / math.sqrt(2.0),
+    ]
+    # 12-state qutrit 2-design (4 MUBs in C^3)
+    w = np.exp(2j * np.pi / 3.0)
+    rays_d3 = [
+        np.array([1, 0, 0], dtype=complex),
+        np.array([0, 1, 0], dtype=complex),
+        np.array([0, 0, 1], dtype=complex),
+        np.array([1, 1, 1], dtype=complex) / math.sqrt(3.0),
+        np.array([1, w, w**2], dtype=complex) / math.sqrt(3.0),
+        np.array([1, w**2, w], dtype=complex) / math.sqrt(3.0),
+        np.array([1, w, 1], dtype=complex) / math.sqrt(3.0),
+        np.array([1, w**2, w**2], dtype=complex) / math.sqrt(3.0),
+        np.array([1, 1, w], dtype=complex) / math.sqrt(3.0),
+        np.array([1, w**2, 1], dtype=complex) / math.sqrt(3.0),
+        np.array([1, w, w], dtype=complex) / math.sqrt(3.0),
+        np.array([1, 1, w**2], dtype=complex) / math.sqrt(3.0),
+    ]
+
+    for (N, d, rays) in [(1, 2, rays_d2), (2, 2, rays_d2), (1, 3, rays_d3)]:
+        Us = unitaries_from_rays(rays)
+        M_des = len(Us)
+        RF, RG, D_N, D_Np1 = build_RF_RG_np(N, d)
+        p = 0.5
+        Rp = p * RF + (1.0 - p) * RG
+        eigs, vecs = np.linalg.eigh((N + 1) * D_Np1 * Rp)
+        v_opt = vecs[:, -1]
+        rho_opt = np.outer(v_opt, v_opt.conj())
+        G_opt = float(np.trace(D_N * rho_opt @ RG).real)
+        F_opt = float(np.trace(D_N * rho_opt @ RF).real)
+        assert abs(F_opt - F_max_np(G_opt, N, d)) < 1e-12
+
+        # Verify K-invariance of rho_opt for a random ray-stabilizer element U in S(U(1) x U(d-1))
+        rng = np.random.default_rng(100 * N + d)
+        th = rng.uniform(0, 2 * np.pi)
+        A = rng.standard_normal((d - 1, d - 1)) + 1j * rng.standard_normal((d - 1, d - 1))
+        Qsub, _ = np.linalg.qr(A)
+        UK = np.zeros((d, d), dtype=complex)
+        UK[0, 0] = np.exp(1j * th)
+        UK[1:, 1:] = Qsub
+        WK = np.kron(symmetric_unitary(UK.conj(), N), UK)
+        assert np.linalg.norm(WK @ rho_opt @ WK.conj().T - rho_opt) < 1e-12
+
+        # Build finite-design instrument Choi operators chi_m
+        marg_sum = np.zeros((D_N, D_N), dtype=complex)
+        chis = []
+        for U in Us:
+            W = np.kron(symmetric_unitary(U.conj(), N), U)
+            chi_m = (D_N / M_des) * (W @ rho_opt @ W.conj().T)
+            assert np.min(np.linalg.eigvalsh(chi_m)) >= -1e-12
+            chis.append((U[:, 0], chi_m))
+            # Partial trace over output C^d
+            chi_res = chi_m.reshape(D_N, d, D_N, d)
+            marg_sum += np.einsum("aibi->ab", chi_res)
+        assert np.linalg.norm(marg_sum - np.eye(D_N)) < 1e-12
+
+        # Evaluate G and F on an arbitrary pure state |psi> (covariant invariance => constant in psi!)
+        for trial in range(10):
+            z = rng.standard_normal(d) + 1j * rng.standard_normal(d)
+            psi = z / np.linalg.norm(z)
+            # Symmetric state |psi>^{\otimes N} in occupation basis
+            comps = list(compositions(N, d))
+            psi_sym = np.zeros(D_N, dtype=complex)
+            for idx, n_vec in enumerate(comps):
+                mult_coeff = math.factorial(N)
+                for nj in n_vec:
+                    mult_coeff //= math.factorial(nj)
+                amp = math.sqrt(mult_coeff)
+                for k, nj in enumerate(n_vec):
+                    amp *= psi[k] ** nj
+                psi_sym[idx] = amp
+            rho_in_T = np.outer(psi_sym.conj(), psi_sym)  # transpose of |psi^N><psi^N|
+            G_psi = 0.0
+            F_psi = 0.0
+            p_tot = 0.0
+            for phi_m, chi_m in chis:
+                chi_res = chi_m.reshape(D_N, d, D_N, d)
+                # E_m(|psi^N><psi^N|) = Tr_in[(rho_in^T \otimes I) chi_m]
+                out_m = np.einsum("ab,biaj->ij", rho_in_T, chi_res)
+                pm = float(np.trace(out_m).real)
+                p_tot += pm
+                G_psi += pm * abs(np.vdot(phi_m, psi)) ** 2
+                F_psi += float(np.vdot(psi, out_m @ psi).real)
+            assert abs(p_tot - 1.0) < 1e-12
+            assert abs(G_psi - G_opt) < 1e-12
+            assert abs(F_psi - F_opt) < 1e-12

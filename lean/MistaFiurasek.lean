@@ -395,7 +395,7 @@ theorem spectral_stability_gap_bound (lam0 lam1 w0 : Int) (xs : List (Int × Int
   rw [Int.mul_sub, Int.add_mul]
   omega
 
-/-- Universal Legendre-Fenchel quadratic-form identity for the top 2x2 block M(N-1):
+/-- Universal cleared-denominator quadratic-form identity for the top 2x2 block M(N):
     For any scaled weights (r, q) representing p = r/q and real-integer amplitudes (al2, be2, cross)
     with al2 = alpha^2, be2 = beta^2, cross = sqrt(N*(d-1))*alpha*beta:
       r * ((al2 + be2) + N*al2 + (d-1)*be2 + 2*cross) + (q - r) * (N*(al2 + be2) + al2)

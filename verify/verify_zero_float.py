@@ -386,7 +386,7 @@ def verify_tradeoff_and_region_exact():
 
         # Verify Legendre-Fenchel tangent slope at (G_rat, F_rat):
         # At alpha/beta = 2*sqrt(N/(d-1)), the tangent slope is -(1-p)/p.
-        # Compute exact p where (alpha, beta) is the top eigenvector of M(N-1):
+        # Compute exact p where (alpha, beta) is the top eigenvector of M(N):
         # M11*al + M12*be = mu*al, M12*al + M22*be = mu*be
         # Using t = al/be = 2*sqrt(N/(d-1)): M12*(t - 1/t) = (M22 - M11) ... wait:
         # (M11 - M22) = p*(N - d) + 1; M12 = p*sqrt(N*(d-1))
@@ -445,10 +445,40 @@ def main():
         (3, 3, Fraction(1, 2)),
         (4, 2, Fraction(1, 5)),  # exact crossover p_* = 2/10 = 1/5
         (4, 3, Fraction(2, 11)), # exact crossover p_* = 2/11
+        # Endpoint weights p = 0 and p = 1 (including simple top eigenvalue at N=1, p=1)
+        (1, 2, Fraction(0, 1)),
+        (1, 2, Fraction(1, 1)),
+        (1, 3, Fraction(0, 1)),
+        (1, 3, Fraction(1, 1)),
+        (2, 2, Fraction(0, 1)),
+        (2, 2, Fraction(1, 1)),
+        (2, 3, Fraction(0, 1)),
+        (2, 3, Fraction(1, 1)),
+        (3, 2, Fraction(0, 1)),
+        (3, 2, Fraction(1, 1)),
     ]
     verified_charpolys = []
     for (N, d, p) in charpoly_cases:
         dim = verify_charpoly_exact(N, d, p)
+        # Also verify explicit endpoint closed-form spectra at p = 0 and p = 1
+        if p == Fraction(0):
+            pred = predicted_charpoly(N, d, p)
+            ep = [Fraction(1)]
+            for j in range(N + 1):
+                mult = d * comb_exact(N - j + d - 2, d - 2)
+                ep = poly_mul(ep, poly_pow([-Fraction(j + 1), Fraction(1)], mult))
+            assert pred == ep, f"p=0 endpoint spectrum mismatch at (N={N}, d={d})"
+        elif p == Fraction(1):
+            pred = predicted_charpoly(N, d, p)
+            m_top = comb_exact(N + d - 2, d - 1)
+            m_one = dim - m_top
+            if N == 1:
+                assert m_top == 1, f"Expected simple top eigenvalue at N=1, p=1, got {m_top}"
+            ep = poly_mul(
+                poly_pow([-Fraction(N + d), Fraction(1)], m_top),
+                poly_pow([-Fraction(1), Fraction(1)], m_one),
+            )
+            assert pred == ep, f"p=1 endpoint spectrum mismatch at (N={N}, d={d})"
         verified_charpolys.append({"N": N, "d": d, "p": str(p), "dim": dim})
 
     # 2. Exact spectral gap & crossover verification over Q
@@ -467,9 +497,10 @@ def main():
     }
     out_path = os.path.join(os.path.dirname(__file__), "zero_float_results.json")
     payload = json.dumps(summary, indent=2, sort_keys=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(payload + "\n")
-    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    data = (payload + "\n").encode("utf-8")
+    with open(out_path, "wb") as f:
+        f.write(data)
+    digest = hashlib.sha256(data).hexdigest()
     print(f"AST_AUDIT={audit}")
     print(f"CHARPOLY_EXACT_Q_CASES={len(verified_charpolys)} (max dim={max(c['dim'] for c in verified_charpolys)})")
     print(f"SPECTRAL_GAP_EXACT_Q_CHECKS={gap_checks}")

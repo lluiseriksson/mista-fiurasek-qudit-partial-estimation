@@ -184,21 +184,53 @@ def main():
         asymp_d.append({"N": Nv, "d": dv, "dist": mp.nstr(dist, 12), "approx": mp.nstr(approx, 12), "abs_err": mp.nstr(err, 6)})
     assert mp.mpf(asymp_d[-1]["abs_err"]) < mp.mpf("1e-3")
 
-    # Tightness of quantitative stability bound on (N=2, d=3, p=1/2)
+    # Non-tautological 60-digit quantitative stability verification on (N=2, d=3, p=1/2):
+    # Explicitly construct full density matrices rho_mix = (1-eta)|v1><v1| + eta|v2><v2|
+    # and rho_coh = |psi><psi| with |psi> = sqrt(1-eta)|v1> + sqrt(eta)|v2>,
+    # independently compute Tr(rho * Tp)/(N+d) and <v1|rho|v1>, and verify bound saturation.
     N, d, p = 2, 3, mp.mpf(1) / 2
     Tp = build_symmetric_Tp_mp(N, d, p)
     eigs, vecs = mp.eigh(Tp)
     order = sorted(range(len(eigs)), key=lambda i: eigs[i])
+    dim_st = Tp.rows
     v1 = vecs[:, order[-1]]
     v2 = vecs[:, order[-2]]
     lam1, lam2 = eigs[order[-1]], eigs[order[-2]]
-    assert abs((lam1 - lam2) - spectral_gap_mp(N, d, p)[2]) < mp.mpf("1e-55")
-    # Mix (1 - eta) |v1><v1| + eta |v2><v2| for eta = 1/10
+    gap_closed = spectral_gap_mp(N, d, p)[2]
+    assert abs((lam1 - lam2) - gap_closed) < mp.mpf("1e-55")
     eta = mp.mpf(1) / 10
-    # Weighted fidelity shortfall eps = (lam1 - ((1-eta)*lam1 + eta*lam2)) / (N+d) = eta*(lam1 - lam2)/(N+d)
-    eps = eta * (lam1 - lam2) / (N + d)
-    rhs = (N + d) * eps / (lam1 - lam2)
-    assert abs(eta - rhs) < mp.mpf("1e-55")
+    rho_mix = mp.matrix(dim_st, dim_st)
+    psi_coh = mp.sqrt(1 - eta) * v1 + mp.sqrt(eta) * v2
+    rho_coh = mp.matrix(dim_st, dim_st)
+    for r in range(dim_st):
+        for c in range(dim_st):
+            rho_mix[r, c] = (1 - eta) * v1[r] * v1[c] + eta * v2[r] * v2[c]
+            rho_coh[r, c] = psi_coh[r] * psi_coh[c]
+    # Independently evaluate trace, overlap <v1|rho|v1>, and weighted fidelity Tr(rho Tp)/(N+d)
+    max_stab_err = mp.mpf(0)
+    for rho in (rho_mix, rho_coh):
+        tr_rho = sum(rho[i, i] for i in range(dim_st))
+        assert abs(tr_rho - 1) < mp.mpf("1e-55")
+        prod = rho * Tp
+        val_obs = sum(prod[i, i] for i in range(dim_st)) / (N + d)
+        val_opt = lam1 / (N + d)
+        eps_obs = val_opt - val_obs
+        overlap_obs = (v1.T * (rho * v1))[0]
+        lhs_obs = mp.mpf(1) - overlap_obs
+        rhs_obs = (N + d) * eps_obs / gap_closed
+        err_obs = abs(lhs_obs - rhs_obs)
+        assert err_obs < mp.mpf("1e-55")
+        assert abs(lhs_obs - eta) < mp.mpf("1e-55")
+        if err_obs > max_stab_err:
+            max_stab_err = err_obs
+    rhs = eta + max_stab_err  # preserves key reporting actual max saturation error
+
+    # Verify simple top eigenvalue at endpoint (N=1, d=2, p=1)
+    Tp_ep = build_symmetric_Tp_mp(1, 2, mp.mpf(1))
+    eigs_ep, _ = mp.eigh(Tp_ep)
+    eigs_ep_s = sorted(eigs_ep)
+    assert abs(eigs_ep_s[-1] - 3) < mp.mpf("1e-55")
+    assert abs(eigs_ep_s[-2] - 1) < mp.mpf("1e-55")
 
     out = {
         "dps": mp.mp.dps,
@@ -212,9 +244,10 @@ def main():
     }
     out_path = os.path.join(os.path.dirname(__file__), "hp_results.json")
     payload = json.dumps(out, indent=2, sort_keys=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(payload + "\n")
-    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    data = (payload + "\n").encode("utf-8")
+    with open(out_path, "wb") as f:
+        f.write(data)
+    digest = hashlib.sha256(data).hexdigest()
     print(f"MAX_SPEC_ERR={mp.nstr(max_spec_err, 6)}")
     print(f"GAP_TABLE_ROWS={len(gap_table)}")
     print(f"HP_SHA256={digest}")
