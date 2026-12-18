@@ -1,0 +1,21 @@
+import MistaFiurasek
+
+#print axioms MistaFiurasek.binom_pascal
+#print axioms MistaFiurasek.pascal_dim_decomposition
+#print axioms MistaFiurasek.binom_absorption
+#print axioms MistaFiurasek.binom_upper_absorption
+#print axioms MistaFiurasek.binomial_ratio_cancellation
+#print axioms MistaFiurasek.discriminant_identity
+#print axioms MistaFiurasek.mu_plus_strict_mono
+#print axioms MistaFiurasek.top_block_strict_gt_1d
+#print axioms MistaFiurasek.crossover_factorization
+#print axioms MistaFiurasek.crossover_exact_at_pstar
+#print axioms MistaFiurasek.crossover_regime_below
+#print axioms MistaFiurasek.crossover_regime_above
+#print axioms MistaFiurasek.region_separation_bounds
+#print axioms MistaFiurasek.mista_fiurasek_endpoint_Gmin
+#print axioms MistaFiurasek.rational_interior_witness_tradeoff
+#print axioms MistaFiurasek.anti_estimation_peak_identity
+#print axioms MistaFiurasek.spectral_stability_rest
+#print axioms MistaFiurasek.spectral_stability_gap_bound
+#print axioms MistaFiurasek.top_quadratic_form_identity
